@@ -5,16 +5,15 @@
  * the navbar, hero, footer, contact page and structured data.
  */
 /**
- * Public origin of this site. Set NEXT_PUBLIC_SITE_URL to the school's own
- * domain once it is live; until then fall back to the Vercel production URL
- * (or localhost in dev) so no other business's domain is ever referenced.
+ * Public origin of this site: the school's own domain. NEXT_PUBLIC_SITE_URL
+ * or NEXT_PUBLIC_BASE_URL can override it; `next dev` uses localhost. Uses NODE_ENV
+ * (inlined in browser bundles too) so server and client always agree.
  */
+const SCHOOL_DOMAIN_URL = 'https://www.sathuthuka.co.za'
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
   process.env.NEXT_PUBLIC_BASE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000')
+  (process.env.NODE_ENV === 'production' ? SCHOOL_DOMAIN_URL : 'http://localhost:3000')
 ).replace(/\/$/, '')
 
 export const SCHOOL_NAME = 'Sathuthuka Driving School'
