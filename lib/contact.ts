@@ -39,8 +39,25 @@ export const LIVE_SESSION_RECORDING_FILE_ID = ''
 export const FREE_PROMO_FROM  = ''                            // open now
 export const FREE_PROMO_UNTIL = '2026-11-07T13:11:00+02:00'  // 25-min test window from 12:46 SAST; then paid model resumes
 
-/** Set true to suspend all online payments (Yoco checkout). While true, customers pay via WhatsApp instead. */
-export const PAYMENTS_PAUSED = true
+/**
+ * Card payments (Yoco Checkout) switch on by themselves once the Yoco keys
+ * are set in the environment; until then customers pay via WhatsApp.
+ *
+ *  - NEXT_PUBLIC_YOCO_PUBLIC_KEY  pk_test_… or pk_live_… (shows the card button)
+ *  - YOCO_SECRET_KEY              the matching sk_ key (server only)
+ *  - YOCO_WEBHOOK_SECRET          from the Yoco webhook (server only)
+ *
+ * TEST keys never take payments on the production site, where anyone using
+ * Yoco's public test card would otherwise get paid access for free. Put test
+ * keys on Preview (and .env.local); put the live pair on Production.
+ * Set NEXT_PUBLIC_PAYMENTS_PAUSED=true to switch card payments off by hand.
+ */
+const YOCO_PUBLIC_KEY = process.env.NEXT_PUBLIC_YOCO_PUBLIC_KEY ?? ''
+const ON_PRODUCTION = process.env.NEXT_PUBLIC_VERCEL_ENV === 'production'
+export const PAYMENTS_PAUSED =
+  process.env.NEXT_PUBLIC_PAYMENTS_PAUSED === 'true' ||
+  !YOCO_PUBLIC_KEY ||
+  (ON_PRODUCTION && YOCO_PUBLIC_KEY.startsWith('pk_test_'))
 
 export function isFreePromoActive(): boolean {
   if (!FREE_PROMO_UNTIL) return false

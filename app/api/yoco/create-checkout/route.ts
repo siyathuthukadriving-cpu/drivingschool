@@ -47,6 +47,12 @@ export async function POST(req: NextRequest) {
   if (!process.env.YOCO_SECRET_KEY) {
     return NextResponse.json({ error: 'Online payment is not available right now. Please use WhatsApp.' }, { status: 503 })
   }
+  // Never take TEST payments on the live site: Yoco's test card is public, so
+  // a test key here would hand out paid access for free.
+  if (process.env.VERCEL_ENV === 'production' && process.env.YOCO_SECRET_KEY.startsWith('sk_test_')) {
+    console.error('[create-checkout] refusing: a Yoco TEST secret key is set on production')
+    return NextResponse.json({ error: 'Online payment is not available right now. Please use WhatsApp.' }, { status: 503 })
+  }
 
   const BASE_URL = resolveBaseUrl(req)
 
