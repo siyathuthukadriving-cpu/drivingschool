@@ -34,7 +34,7 @@ const productSchema = {
     '@type': 'Offer',
     url: `${SITE_URL}/pricing`,
     priceCurrency: 'ZAR',
-    price: '129.00',
+    price: '150.00',
     availability: 'https://schema.org/InStock',
   },
 }
@@ -73,7 +73,7 @@ export default async function PricingPage({
         <span className="text-xs font-bold tracking-widest uppercase text-brand-200 block mb-3">Sathuthuka</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold mb-3 leading-tight">Prepare to Pass Your K53 the First Time</h1>
         <p className="text-brand-100 text-base sm:text-lg max-w-xl mx-auto">
-          Try any test free for 10 minutes, every time you open it. Unlock everything for{' '}
+          Try any test free for 3 minutes. Unlock everything for{' '}
           <span className="line-through opacity-60 mr-1">{ACCESS_PRICE_ORIGINAL}</span>
           <span className="font-extrabold text-white">{ACCESS_PRICE}</span>.
         </p>
@@ -119,9 +119,7 @@ export default async function PricingPage({
           <BuyAccessButton durationDays={durationDays} />
 
           {/* Alternative: WhatsApp */}
-          {!PAYMENTS_PAUSED && (
-<>
-<div className="flex items-center gap-3 my-4">
+          <div className="flex items-center gap-3 my-4">
             <span className="flex-1 h-px bg-gray-200" />
             <span className="text-xs text-gray-400 uppercase tracking-wide">or</span>
             <span className="flex-1 h-px bg-gray-200" />
@@ -137,8 +135,6 @@ export default async function PricingPage({
             </svg>
             Pay via WhatsApp instead
           </a>
-</>
-)}
 
           <Link href="/login?next=/pricing%3Fpay%3D1" className="block text-center text-brand-700 font-semibold py-3 mt-1 hover:underline text-sm">
             Already have an account? Log in

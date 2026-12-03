@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * BuyAccessButton — primary "Pay R129" action.
+ * BuyAccessButton — option 1, "Pay R150 by card" (Yoco).
  *
  * Enforces register-before-pay:
  *   - If the user isn't logged in, we send them to /register?next=/pricing?pay=1
@@ -15,7 +15,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-browser'
-import { ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS, PAYMENTS_PAUSED, WHATSAPP_URL } from '@/lib/contact'
+import { ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS, PAYMENTS_PAUSED } from '@/lib/contact'
 import { getAccessStatus } from '@/lib/access-cache'
 
 export default function BuyAccessButton({
@@ -102,20 +102,21 @@ export default function BuyAccessButton({
     return () => { cancelled = true }
   }, [supabase, pay])
 
-  // Card payments are suspended: the primary action is paying through WhatsApp.
+  // Card payments not switched on yet (no Yoco keys): still show the card
+  // option, disabled, so customers see both options and use WhatsApp for now.
   if (PAYMENTS_PAUSED) {
     return (
       <div className={className}>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full bg-green-600 text-white font-bold py-3.5 rounded-xl hover:bg-green-700 transition-colors"
+        <button
+          type="button"
+          disabled
+          className="flex items-center justify-center gap-2 w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl opacity-50 cursor-not-allowed"
         >
-          Pay <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>
+          💳 Pay <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>
           <span>{ACCESS_PRICE}</span>
-          <span className="font-normal opacity-90">· {durationDays} days · via WhatsApp</span>
-        </a>
+          <span className="font-normal opacity-80">by card</span>
+        </button>
+        <p className="text-xs text-gray-500 mt-2 text-center">Card payments open soon — please pay via WhatsApp for now.</p>
       </div>
     )
   }
@@ -133,7 +134,7 @@ export default function BuyAccessButton({
           <>
             Pay <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>
             <span>{ACCESS_PRICE}</span>
-            <span className="font-normal opacity-80">· {durationDays} days · card</span>
+            <span className="font-normal opacity-80">· {durationDays} days · by card</span>
           </>
         )}
       </button>

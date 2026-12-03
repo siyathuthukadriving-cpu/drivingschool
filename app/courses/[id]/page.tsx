@@ -84,8 +84,7 @@ export default async function CoursePage({ params }: Props) {
       <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
         <h2 className="font-bold text-lg text-gray-900 mb-4">Available Tests</h2>
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>Not subscribed?</strong> Open any test for a free 10-minute sample. Your countdown starts at 10:00 every time you open a test.
-        </div>
+          <strong>Not subscribed?</strong> Every test has a free 3-minute trial. After that, pay by card or via WhatsApp to keep practising.</div>
 
         <div className="space-y-3">
           {tests.map(t => (
