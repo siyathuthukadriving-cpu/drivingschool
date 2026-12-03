@@ -2,7 +2,22 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { normalizeReferralCode, REF_COOKIE, REF_COOKIE_MAX_AGE } from '@/lib/referral'
 
+/** The old Vercel address of the live site; visitors are sent to the school's domain. */
+const OLD_PRODUCTION_HOST = 'drivingschool-mauve.vercel.app'
+const CANONICAL_ORIGIN = 'https://www.sathuthuka.co.za'
+
 export async function middleware(request: NextRequest) {
+  // Send page visits on the old vercel.app address to the school's domain
+  // (same path and query). API calls are left alone so nothing in flight,
+  // such as a payment return, breaks; preview deployments are unaffected.
+  if (
+    request.headers.get('host') === OLD_PRODUCTION_HOST &&
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    !request.nextUrl.pathname.startsWith('/api/')
+  ) {
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${request.nextUrl.pathname}${request.nextUrl.search}`, 308)
+  }
+
   const referralCode = normalizeReferralCode(request.nextUrl.searchParams.get('ref'))
   if (referralCode) request.cookies.set(REF_COOKIE, referralCode)
 
