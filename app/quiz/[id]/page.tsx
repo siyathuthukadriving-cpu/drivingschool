@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { hasQuizAccess } from '@/lib/access'
+import { readQuizTiming } from '@/lib/quiz-session'
 import QuizClient from '@/components/QuizClient'
-import QuizGate from '@/components/QuizGate'
+import QuizPaywall from '@/components/QuizPaywall'
 import type { Course, QuizQuestion } from '@/lib/types'
 
 // Per-visitor paywall state (reads cookies) — must render dynamically.
@@ -16,10 +17,9 @@ interface Props {
 export default async function QuizPage({ params, searchParams }: Props) {
   const testNumber = Number(searchParams.test ?? 1)
 
-  // The welcome quiz is compulsory: practising needs full access or a passed
-  // welcome quiz. Anyone else sees the gate (and the welcome popup on top).
+  // Paid members practise without limits; everyone else gets a 3-minute trial
+  // on each test, then the payment options.
   const premium = await hasQuizAccess()
-  if (!premium) return <QuizGate />
 
   const { data: course, error: courseError } = await supabase
     .from('courses')
@@ -57,6 +57,16 @@ export default async function QuizPage({ params, searchParams }: Props) {
 
   const c = course as Course
 
+  // Server-side trial enforcement: once a visitor's 3 minutes on this test are
+  // used up, render the payment options here, so a reload or a tampered
+  // client timer can't get past it.
+  let initialSeconds: number | undefined
+  if (!premium) {
+    const timing = await readQuizTiming(c.id, testNumber)
+    if (timing.locked) return <QuizPaywall courseId={c.id} />
+    initialSeconds = timing.remaining
+  }
+
   return (
     <QuizClient
       questions={questions as QuizQuestion[]}
@@ -64,6 +74,7 @@ export default async function QuizPage({ params, searchParams }: Props) {
       courseId={c.id}
       testNumber={testNumber}
       isPremium={premium}
+      initialSeconds={initialSeconds}
       splitScoring={testNumber === 2 && ['code8', 'code10'].includes(c.code)}
     />
   )

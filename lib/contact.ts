@@ -7,7 +7,7 @@ import { SITE_URL } from './school'
  * 60 days of full access.
  */
 export const WHATSAPP_NUMBER = '27631721259'           // +27 63 172 1259 (payments)
-export const WHATSAPP_MESSAGE = "I'm interested in buying the learner's licence course for R129 (special, down from R180)."
+export const WHATSAPP_MESSAGE = "I'm interested in buying the learner's licence course for R150 (special, down from R200)."
 export const WHATSAPP_URL =
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
@@ -68,8 +68,8 @@ export function isFreePromoActive(): boolean {
 }
 
 /** Headline price for full access (discounted from ACCESS_PRICE_ORIGINAL). */
-export const ACCESS_PRICE = 'R129'
-export const ACCESS_PRICE_CENTS = 12900           // R129.00 in ZAR cents (Yoco)
+export const ACCESS_PRICE = 'R150'
+export const ACCESS_PRICE_CENTS = 15000           // R150.00 in ZAR cents (Yoco)
 /**
  * Every price we have ever charged for full access, in cents. A checkout is
  * created at the price current at that moment, but may be PAID after a price
@@ -77,9 +77,9 @@ export const ACCESS_PRICE_CENTS = 12900           // R129.00 in ZAR cents (Yoco)
  * against the current price alone rejected those genuine payments. Add the
  * old price here whenever ACCESS_PRICE_CENTS changes.
  */
-export const ACCEPTED_ACCESS_PRICES_CENTS: readonly number[] = [ACCESS_PRICE_CENTS, 9900, 13900, 15000]
-export const ACCESS_PRICE_ORIGINAL = 'R180'       // shown struck-through
-export const ACCESS_DISCOUNT_LABEL = 'Save R51'   // (R180 − R129); ~28% off
+export const ACCEPTED_ACCESS_PRICES_CENTS: readonly number[] = [ACCESS_PRICE_CENTS, 12900, 9900, 13900]
+export const ACCESS_PRICE_ORIGINAL = 'R200'       // shown struck-through
+export const ACCESS_DISCOUNT_LABEL = 'Save R50'   // (R200 − R150); 25% off
 /**
  * How long one full-access purchase lasts.
  *

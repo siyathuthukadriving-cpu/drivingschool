@@ -1,13 +1,13 @@
 'use client'
 
 /**
- * QuizPaywall — shown when a free user's 10-minute preview has expired.
+ * QuizPaywall — shown when a free user's 3-minute trial on a test has ended.
  * Primary CTA: pay via Yoco (card). Secondary: WhatsApp.
  * Unlocks ALL features: unlimited timed tests, Live Notes, Road Rules, Videos.
  */
 import Link from 'next/link'
 import BuyAccessButton from '@/components/BuyAccessButton'
-import { PAYMENTS_PAUSED, WHATSAPP_URL, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS } from '@/lib/contact'
+import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS } from '@/lib/contact'
 
 const FEATURES = [
   { icon: '📝', label: 'Unlimited timed practice tests', sub: '1 minute per question — just like the real exam' },
@@ -25,7 +25,7 @@ export default function QuizPaywall({ courseId }: { courseId: number }) {
         {/* Header */}
         <div className="bg-brand-700 text-white px-8 py-6 text-center">
           <div className="text-4xl mb-2">⏱️</div>
-          <h1 className="text-2xl font-extrabold mb-1">Your free preview has ended</h1>
+          <h1 className="text-2xl font-extrabold mb-1">Your 3-minute trial has ended</h1>
           <p className="text-brand-200 text-sm">
             Get full access for{' '}
             <span className="line-through text-brand-300 mr-1">{ACCESS_PRICE_ORIGINAL}</span>
@@ -54,9 +54,7 @@ export default function QuizPaywall({ courseId }: { courseId: number }) {
           <BuyAccessButton />
 
           {/* Divider */}
-          {!PAYMENTS_PAUSED && (
-<>
-<div className="flex items-center gap-3 my-4">
+          <div className="flex items-center gap-3 my-4">
             <span className="flex-1 h-px bg-gray-200" />
             <span className="text-xs text-gray-400 uppercase tracking-wide">or pay via WhatsApp</span>
             <span className="flex-1 h-px bg-gray-200" />
@@ -74,8 +72,6 @@ export default function QuizPaywall({ courseId }: { courseId: number }) {
             </svg>
             Pay {ACCESS_PRICE} via WhatsApp
           </a>
-</>
-)}
 
           <div className="flex gap-3 mt-3">
             <Link
