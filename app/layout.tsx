@@ -8,6 +8,7 @@ import ReferralCapture from "@/components/ReferralCapture";
 import CookieBanner from "@/components/CookieBanner";
 import FreePromoBanner from "@/components/FreePromoBanner";
 import HideOnLanding from "@/components/HideOnLanding";
+import RecoveryRedirect from "@/components/RecoveryRedirect";
 import { SCHOOL_NAME, SITE_URL } from '@/lib/school'
 
 const geistSans = localFont({
@@ -158,6 +159,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   {children}
                         <Footer />
                         <CookieBanner />
+                        <RecoveryRedirect />
                 </body>
           </html>
         );
