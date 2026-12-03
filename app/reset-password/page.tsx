@@ -9,6 +9,13 @@
  * updateUser({ password }). On success, paid members return to the app while
  * pre-qualified/unpaid accounts return to payment.
  *
+ * Links come in two shapes. A reset requested on this site carries ?code=,
+ * which only works in the browser that asked for it (it holds the matching
+ * PKCE key). A reset sent by an admin or from the Supabase dashboard lands
+ * with #access_token=…&refresh_token=… instead, which works on any device;
+ * we turn that into a session ourselves, because the browser client is in
+ * PKCE mode and won't accept it on its own.
+ *
  * If the link is stale/invalid we let the user know and offer to request
  * a fresh one instead of hanging in a broken state.
  */
@@ -16,6 +23,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-browser'
+import { isAdminEmail } from '@/lib/admin-emails'
 
 function safeNext(raw: string | null): string | null {
   if (!raw) return null
@@ -41,6 +49,17 @@ function ResetPasswordForm() {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
+      const hash = new URLSearchParams(window.location.hash.slice(1))
+      if (hash.get('error') || hash.get('error_description')) { setStatus('invalid'); return }
+      const accessToken = hash.get('access_token')
+      const refreshToken = hash.get('refresh_token')
+      if (accessToken && refreshToken) {
+        const { error } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+        // Drop the tokens from the address bar either way.
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        if (cancelled) return
+        if (error) { setStatus('invalid'); return }
+      }
       const code = params.get('code')
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code)
@@ -60,9 +79,14 @@ function ResetPasswordForm() {
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return }
     if (password !== password2) { setError('Passwords don\'t match — please retype.'); return }
     setStatus('updating')
-    const { error } = await supabase.auth.updateUser({ password })
+    const { data: updated, error } = await supabase.auth.updateUser({ password })
     if (error) { setError(error.message); setStatus('ready'); return }
     setStatus('done')
+    // Admins go straight back to the dashboard.
+    if (isAdminEmail(updated.user?.email)) {
+      setTimeout(() => { window.location.assign('/admin') }, 900)
+      return
+    }
     const accessRes = await fetch('/api/me/access', { cache: 'no-store' }).catch(() => null)
     const access = accessRes
       ? await accessRes.json().catch(() => ({ fullAccess: false }))
