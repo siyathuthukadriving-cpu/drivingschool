@@ -1,10 +1,10 @@
 # Sathuthuka Driving School
 
-> Sathuthuka Driving School teaches people across KwaZulu-Natal to drive: Code 8 lessons, Code 10 and Code 14 truck training, motorcycle training and learner's licence preparation. Learn to drive. Learn to arrive. The site also offers a free K53 study guide, exam-style practice tests, road-sign and road-rule notes, study videos and testing-centre search.
+> Sathuthuka Driving School teaches people across KwaZulu-Natal to drive: Code 8 lessons, Code 10 truck training and learner's licence preparation. Learn to drive. Learn to arrive. The site also offers a free K53 study guide, exam-style practice tests, road-sign and road-rule notes, study videos and testing-centre search.
 
 ## Start here
 
-- [Driving school in Durban](/driving-school-durban): Code 8, Code 10/14 and learner’s licence training for Durban learners.
+- [Driving school in Durban](/driving-school-durban): Code 8, Code 10 and learner’s licence training for Durban learners.
 - [Driving school in Durban CBD](/driving-school-durban-cbd): For learners who live or work in the city centre.
 - [Driving school in Durban North](/driving-school-durban-north): For learners from Durban North and the northern suburbs.
 - [Home](/): Courses, contact details and online learner's licence preparation.
@@ -25,9 +25,9 @@
 
 ## Contact
 
-- Address: Suite 12, Ayesha Centre, George Sewpersard Street, Verulam, KwaZulu-Natal, South Africa
+- Address: Corner of Russom Street and George Sewpersard Street, Verulam, KwaZulu-Natal, South Africa
 - Phone / WhatsApp: 076 754 5780 (+27 76 754 5780)
-- Email: Sathuthuka@gmail.com
+- Email: Sathuthuka6@mail.com
 
 ## Policies
 

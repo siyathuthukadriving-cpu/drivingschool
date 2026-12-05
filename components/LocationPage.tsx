@@ -39,7 +39,7 @@ export default function LocationPage({ slug }: { slug: string }) {
     },
     {
       q: 'Which licences can I train for?',
-      a: 'We teach Code 8 (light vehicles), Code 10 and Code 14 (trucks and heavy vehicles) and motorcycle, and we help you prepare for your learner’s licence.',
+      a: 'We teach Code 8 (light vehicles) and Code 10 (trucks and heavy vehicles), and we help you prepare for your learner’s licence.',
     },
     {
       q: 'How do I book a driving lesson?',

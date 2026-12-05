@@ -24,12 +24,12 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Driving School in Durban, Durban North & Verulam | Sathuthuka' },
   description:
-    'Sathuthuka Driving School in Verulam teaches learners from Durban, Durban CBD and Durban North: Code 8, Code 10 and Code 14 lessons and learner’s licence prep. Call 076 754 5780.',
+    'Sathuthuka Driving School in Verulam teaches learners from Durban, Durban CBD and Durban North: Code 8 and Code 10 lessons and learner’s licence prep. Call 076 754 5780.',
   keywords: [
     'driving school Durban', 'driving school Durban CBD', 'driving school Durban North',
     'Sathuthuka Driving School', 'driving school Verulam', 'driving lessons KwaZulu-Natal', 'driving lessons Durban',
-    'Code 8 driving lessons', 'Code 10 truck training', 'Code 14 driving school',
-    'motorcycle licence training', 'learners licence KwaZulu-Natal',
+    'Code 8 driving lessons', 'Code 10 truck training',
+    'learners licence KwaZulu-Natal',
   ],
   alternates: { canonical: SITE_URL },
   openGraph: {
@@ -59,12 +59,12 @@ const ICON = {
 const HIGHLIGHTS: { icon: keyof typeof ICON; title: string; text: string }[] = [
   { icon: 'shield', title: '30+ years', text: 'Teaching KZN to drive' },
   { icon: 'car', title: 'Code 8', text: 'Light vehicle lessons' },
-  { icon: 'truck', title: 'Code 10 & 14', text: 'Truck training' },
+  { icon: 'truck', title: 'Code 10', text: 'Truck training' },
   { icon: 'check', title: 'Learner’s prep', text: 'K53 practice online' },
-  { icon: 'pin', title: 'Verulam, KZN', text: 'Ayesha Centre' },
+  { icon: 'pin', title: 'Verulam, KZN', text: 'Cnr Russom & George Sewpersard' },
 ]
 
-const COURSES = ['Code 8 driving lessons', 'Code 10 and Code 14 truck training', 'Motorcycle training', 'Learner’s licence preparation online']
+const COURSES = ['Code 8 driving lessons', 'Code 10 truck training', 'Learner’s licence preparation online']
 
 function Arrow() {
   return (
@@ -162,7 +162,7 @@ export default function Home() {
             <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">From learner’s to licence holder</h2>
             <p className="mx-auto mt-3 max-w-2xl text-gray-500">{SCHOOL_MOTTO}</p>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {SCHOOL_SERVICES.map(service => (
               <div key={service.key} className="card-elevated flex flex-col border-t-4 border-t-brand-600 p-6">
                 <span className="self-start rounded-full bg-brand-50 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-brand-700">{service.badge}</span>
