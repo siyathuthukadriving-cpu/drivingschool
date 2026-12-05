@@ -13,7 +13,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: `Contact ${SCHOOL_NAME} in Verulam, KwaZulu-Natal: call ${SCHOOL_PHONE_DISPLAY}, WhatsApp, email or visit us at Ayesha Centre.`,
+  description: `Contact ${SCHOOL_NAME} in Verulam, KwaZulu-Natal: call ${SCHOOL_PHONE_DISPLAY}, WhatsApp, email or visit us on the corner of Russom Street and George Sewpersard Street.`,
 }
 
 export default function ContactPage() {
@@ -26,7 +26,7 @@ export default function ContactPage() {
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent-300">{SCHOOL_TAGLINE}</p>
           <h1 className="mt-3 text-3xl sm:text-4xl font-extrabold">Contact {SCHOOL_NAME}</h1>
           <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-sm sm:text-base">
-            {SCHOOL_MOTTO} Questions about lessons, Code 8 or Code 10/14 training, or your learner’s licence practice tests? Get in touch.
+            {SCHOOL_MOTTO} Questions about lessons, Code 8 or Code 10 training, or your learner’s licence practice tests? Get in touch.
           </p>
         </div>
       </section>
@@ -40,8 +40,8 @@ export default function ContactPage() {
         <div className="card-elevated p-7 sm:p-9 flex flex-col">
           <h2 className="text-xl font-extrabold text-gray-900">Book a lesson</h2>
           <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-            The fastest way to reach us is WhatsApp. Message us to book driving lessons, ask about Code 8, Code 10/14 or
-            motorcycle training, or get help with your learner’s licence practice-test access and payments.
+            The fastest way to reach us is WhatsApp. Message us to book driving lessons, ask about Code 8 or Code 10
+            training, or get help with your learner’s licence practice-test access and payments.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <a

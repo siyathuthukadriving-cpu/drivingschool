@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true },
     keywords: [
         "Sathuthuka Driving School", "driving school Verulam", "driving lessons KwaZulu-Natal",
-        "Code 8 driving lessons", "Code 10 truck training", "Code 14 driving school",
+        "Code 8 driving lessons", "Code 10 truck training",
         "learners licence test", "K53 learners licence", "learners licence practice test",
         "K53 test questions", "learners licence questions South Africa",
         "K53 road signs", "learners licence study guide", "how to pass learners licence",

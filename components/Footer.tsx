@@ -21,7 +21,7 @@ export default function Footer() {
             <Logo size="lg" />
             <p className="mt-5 text-sm font-bold text-accent-400 tracking-wide">{SCHOOL_TAGLINE}</p>
             <p className="mt-2 text-sm text-gray-400 max-w-sm">
-              {SCHOOL_MOTTO} Learner’s, Code 8, Code 10/14 and motorcycle training across KwaZulu-Natal.
+              {SCHOOL_MOTTO} Learner’s, Code 8 and Code 10 training across KwaZulu-Natal.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

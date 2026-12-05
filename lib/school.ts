@@ -31,23 +31,22 @@ export const SCHOOL_PHONE_DISPLAY = '076 754 5780'
 export const SCHOOL_PHONE_INTL = '+27 76 754 5780'
 export const SCHOOL_PHONE_TEL = '+27767545780'
 export const SCHOOL_WHATSAPP_NUMBER = '27767545780'
-export const SCHOOL_EMAIL = 'Sathuthuka@gmail.com'
+export const SCHOOL_EMAIL = 'Sathuthuka6@mail.com'
 
 export const SCHOOL_ADDRESS_LINES = [
-  'Suite 12, Ayesha Centre',
-  'George Sewpersard Street',
+  'Corner of Russom Street and George Sewpersard Street',
   'Verulam, KwaZulu-Natal, South Africa',
 ] as const
 export const SCHOOL_ADDRESS = SCHOOL_ADDRESS_LINES.join(', ')
 export const SCHOOL_MAP_URL =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ayesha Centre, George Sewpersard Street, Verulam, South Africa')}`
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Russom Street & George Sewpersard Street, Verulam, South Africa')}`
 
 export const SCHOOL_BOOKING_MESSAGE = 'Hi Sathuthuka Driving School, I would like to book driving lessons.'
 export const SCHOOL_BOOKING_URL =
   `https://wa.me/${SCHOOL_WHATSAPP_NUMBER}?text=${encodeURIComponent(SCHOOL_BOOKING_MESSAGE)}`
 export const SCHOOL_ENQUIRY_URL = `https://wa.me/${SCHOOL_WHATSAPP_NUMBER}`
 
-/** What the school teaches — mirrors the banner: Learner's, Code 8, Code 10/14, Motorcycle. */
+/** What the school teaches: Learner's, Code 8 and Code 10. */
 export const SCHOOL_SERVICES = [
   {
     key: 'code8',
@@ -57,8 +56,8 @@ export const SCHOOL_SERVICES = [
   },
   {
     key: 'code10',
-    title: 'Code 10 & 14 Truck Training',
-    desc: 'Truck and heavy-vehicle training for your Code 10 and Code 14 licence.',
+    title: 'Code 10 Truck Training',
+    desc: 'Truck and heavy-vehicle training for your Code 10 licence.',
     badge: 'Heavy vehicle',
   },
   {
@@ -66,12 +65,6 @@ export const SCHOOL_SERVICES = [
     title: 'Learner’s Licence Prep',
     desc: 'Exam-style K53 practice tests, a study guide and live notes to prepare for your learner’s licence test.',
     badge: 'K53 theory',
-  },
-  {
-    key: 'motorcycle',
-    title: 'Motorcycle Training',
-    desc: 'Training for your motorcycle licence.',
-    badge: 'Motorcycle',
   },
 ] as const
 
@@ -87,7 +80,7 @@ export const SCHOOL_SCHEMA = {
   slogan: SCHOOL_TAGLINE,
   logo: `${SITE_URL}/logo-mark.jpg`,
   image: `${SITE_URL}/og-image.jpg`,
-  knowsAbout: ['Code 8 driving lessons', 'Code 10 and Code 14 truck training', 'Motorcycle training', 'K53 learner’s licence preparation'],
+  knowsAbout: ['Code 8 driving lessons', 'Code 10 truck training', 'K53 learner’s licence preparation'],
   areaServed: [
     { '@type': 'City', name: 'Durban' },
     { '@type': 'Place', name: 'Durban CBD' },
@@ -97,7 +90,7 @@ export const SCHOOL_SCHEMA = {
   ],
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Suite 12, Ayesha Centre, George Sewpersard Street',
+    streetAddress: 'Corner of Russom Street and George Sewpersard Street',
     addressLocality: 'Verulam',
     addressRegion: 'KwaZulu-Natal',
     addressCountry: 'ZA',
