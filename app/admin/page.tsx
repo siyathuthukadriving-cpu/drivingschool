@@ -19,7 +19,7 @@ const CARD_PAYMENT_SOURCES = '("payment","access_code")'
 export default async function AdminPage() {
   const admin = await getAdminUser()
   if (!admin) {
-    redirect('/login')
+    redirect('/admin-login')
   }
 
   // Primary (super) admin sees everything, including card payments. Every other
