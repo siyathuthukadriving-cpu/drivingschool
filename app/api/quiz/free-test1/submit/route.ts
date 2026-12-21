@@ -1,8 +1,10 @@
 /**
  * POST /api/quiz/free-test1/submit
  *
- * Scores a Code 8 or Code 10 Test 1 attempt on the server. If the learner
- * scores 80% or higher, sets a signed discount cookie used by checkout.
+ * Scores a Code 8 or Code 10 Test 1 attempt on the server, out of the
+ * questions the learner answered in the time (not the whole test): answer 20
+ * and 20 is the 100%. 80% or higher of those sets a signed discount cookie
+ * used by checkout.
  *
  * Body: { courseId, testNumber, answers: Record<questionId, 'A'|'B'|'C'> }
  */
@@ -52,8 +54,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Could not score this test. Please try again.' }, { status: 500 })
   }
 
-  const score = questions.filter(question => answers[String(question.id)] === question.correct_answer).length
-  const total = questions.length
+  const isOption = (value: unknown): value is Option => value === 'A' || value === 'B' || value === 'C'
+  const answered = questions.filter(question => isOption(answers[String(question.id)]))
+  const score = answered.filter(question => answers[String(question.id)] === question.correct_answer).length
+  const total = answered.length
   const qualified = qualifiesForTest1Discount(score, total)
   const existing = readTest1DiscountClaim()
 

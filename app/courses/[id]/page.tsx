@@ -97,7 +97,7 @@ export default async function CoursePage({ params }: Props) {
         <h2 className="font-bold text-lg text-gray-900 mb-4">Available Tests</h2>
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <strong>Not subscribed?</strong> {isFreeLearnersTest1(c.code, 1)
-            ? 'Test 1 is free, with a 20-minute timer. Score 80% or higher to unlock R50 off the full course. Other tests have a free 3-minute trial.'
+            ? 'Test 1 is free, with a 20-minute timer. Score 80% or higher on the questions you answer to unlock R50 off the full course. Other tests have a free 3-minute trial.'
             : 'Every test has a free 3-minute trial. After that, pay by card or via WhatsApp to keep practising.'}</div>
 
         <div className="space-y-3">

@@ -21,7 +21,7 @@ export default function FreeTest1Ctas({
         Try Code 8 or Code 10, 11 &amp; 14 Test 1 free
       </h2>
       <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-white/80' : 'text-gray-600'}`}>
-        Score 80% or higher to unlock R50 off the full learner&apos;s licence course — R130 instead of R180.
+        Score 80% or higher on the questions you answer in 20 minutes to unlock R50 off the full learner&apos;s licence course — R130 instead of R180.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {FREE_TEST1_COURSES.map(course => (
