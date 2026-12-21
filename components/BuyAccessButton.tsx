@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * BuyAccessButton — option 1, "Pay R150 by card" (Yoco).
+ * BuyAccessButton — option 1, "Pay R130 by card" (Yoco).
  *
  * Enforces register-before-pay:
  *   - If the user isn't logged in, we send them to /register?next=/pricing?pay=1

@@ -38,7 +38,7 @@ const productSchema = {
     '@type': 'Offer',
     url: `${SITE_URL}/pricing`,
     priceCurrency: 'ZAR',
-    price: '200.00',
+    price: '180.00',
     availability: 'https://schema.org/InStock',
   },
 }

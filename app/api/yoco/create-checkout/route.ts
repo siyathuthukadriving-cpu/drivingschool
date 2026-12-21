@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Price is decided only on the server. A signed Test 1 discount cookie
-  // unlocks R150; URL parameters such as ?price=150 are ignored.
+  // unlocks R130; URL parameters such as ?price=130 are ignored.
   const discountActive = hasTest1Discount()
   const amountInCents = discountActive ? ACCESS_DISCOUNT_PRICE_CENTS : ACCESS_PRICE_CENTS
 
