@@ -15,7 +15,7 @@ const fmt = (iso: string | null) =>
 
 export default async function LearnersPage() {
   const admin = await getAdminUser()
-  if (!admin) redirect('/login')
+  if (!admin) redirect('/admin-login')
 
   const db = createAdminClient()
   const [{ data: learners, error }, { count: total }, { count: durban }, { count: passed }] = await Promise.all([

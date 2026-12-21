@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function PayoutsPage() {
   const admin = await getAdminUser()
-  if (!admin) redirect('/login')
+  if (!admin) redirect('/admin-login')
   // Affiliate payouts are card-payment commissions — primary admin only.
   // A signed-in secondary admin is sent back to their own dashboard.
   if (!isPrimaryAdminEmail(admin.email)) redirect('/admin')
