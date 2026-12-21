@@ -11,12 +11,18 @@ export const EXPLANATIONS: Record<number, string> = {
 
   // ── K53 / CODE 8 questions (low IDs) ──────────────────────────────────────
 
-  3:  'Under NRTA Reg 308 you may not park within 1.5 m of a fire hydrant, within 5 m of a pedestrian crossing, or within 6 m of an intersection.',
-  19: 'Dipped (dim) headlights must illuminate at least 45 m ahead. Main (bright) beam must illuminate at least 100 m ahead. (NRTA Reg 178)',
-  21: 'You may not stop within 5 m of a pedestrian crossing, within 6 m of a level crossing, or on a bridge or in a tunnel. (NRTA Reg 307)',
-  26: 'When someone is overtaking you: do NOT speed up, keep as far left as safely possible. Hand-signalling them past is not required by law. (NRTA Reg 299)',
-  43: 'Outside urban areas, a vehicle may not be left parked on a public road for more than 24 hours. (NRTA Reg 301)',
-  50: 'In an urban area, a vehicle may not be parked in one spot on a public road for more than 7 consecutive days. (NRTA Reg 301)',
+  3:  'On a secondary crossroad you do not have right of way and you must stop. Traffic on the through road has priority. (K53 rules of the road)',
+  19: 'A blue circular command sign with a motor-car symbol means you must drive on the road or lane to which it applies. It is compulsory, not optional. (NRTA Road Signs Manual)',
+  21: 'A minimum-speed sign means a vehicle in that lane must travel at the indicated speed or faster — here, 50 km/h or faster. (NRTA Road Signs Manual)',
+  26: 'This sign warns that a speed camera is monitoring the intersection of the traffic light. It is not a photography prohibition or a studio direction sign. (NRTA Road Signs Manual)',
+  43: 'Seatbelts fitted in the rear must be worn. You need not wear a seatbelt while reversing. If the front seat has a seatbelt, your only passenger may not sit at the back where there is no belt. Children younger than 14 years must still wear a fitted belt. (NRTA Reg 213)',
+  44: 'When someone is overtaking you: do not speed up, and keep as far left as is safely possible. Hand-signalling them past is not required by law. (NRTA Reg 299)',
+  50: 'In an urban area, a vehicle may not be parked in one spot on a public road for more than 7 consecutive days. (NRTA Reg 305)',
+  56: 'Dipped (dim) headlights must illuminate at least 45 m ahead. Main (bright) beam must illuminate at least 100 m ahead. (NRTA Reg 178)',
+  59: 'Outside urban areas, a vehicle may not be left parked on a public road for more than 24 hours. (NRTA Reg 305)',
+  66: 'You may legally stop 6 m from a railway crossing. You may not stop within 9 m of a pedestrian crossing, within 6 m of a tunnel, or on a bridge. You may not park within 5 m of an intersection. (NRTA)',
+  77: 'On a light motor vehicle, a roof load may not exceed half of the vehicle\'s height. The 4.3 m figure is the overall height limit for goods and heavy vehicles, not the roof-load rule for a light motor vehicle. (NRTA Reg 227)',
+  145: 'Outside an urban area, you may not park closer than 1 m from the left edge of the roadway unless you are in a demarcated parking bay. The 450 mm kerb rule applies inside an urban area. (K53 / NRTA)',
 
   // ── CODE 10 — TEST 1 (IDs 170–232) ───────────────────────────────────────
 
@@ -24,7 +30,7 @@ export const EXPLANATIONS: Record<number, string> = {
   173: 'This is a "goods vehicle turn left" compulsory direction sign. Delivery vehicles must turn left at the NEXT ROAD, not at a stop sign. Answer C is correct. (NRTA Road Signs Manual)',
   175: 'You may reverse only if it is safe to do so and you are not required to reverse an unreasonable distance. (NRTA Reg 311)',
   176: 'After a licence disc expires, you have a 21-day grace period to renew without penalty. (NRTA Reg 36)',
-  177: 'A black arrow road marking next to a yellow kerb line indicates NO PARKING on the side indicated by the arrow. Answer C is correct. A continuous yellow kerb means no stopping at all. (NRTA Reg 308)',
+  177: 'A black arrow road marking next to a yellow kerb line indicates NO PARKING on the side indicated by the arrow. Answer C is correct. A continuous yellow kerb means no parking at any time; a continuous red kerb means no stopping at any time. (NRTA)',
   179: 'Pedestrians who are already crossing when the red man signal begins have right of way — you must wait for them to finish crossing. (NRTA Reg 357)',
   181: 'A trailer (not semi-trailer) with a GVM exceeding 12,000 kg must have an overall length of less than 12.5 m. (NRTA Reg 244)',
   185: 'Control 8 (Clutch pedal) is depressed just before the vehicle comes to a complete standstill to prevent the engine from stalling. The clutch disconnects the engine from the drivetrain. (K53 Vehicle Controls)',
@@ -44,7 +50,7 @@ export const EXPLANATIONS: Record<number, string> = {
   207: 'You may pass on the left if the vehicle ahead (i) indicates right OR (iii) is in a separate lane on a multi-lane urban road. Option (ii) — passing on the shoulder — is NOT legal. (NRTA Reg 303)',
   210: 'As a learner driver of a heavy vehicle you MUST have a licensed driver of the same class present. Learner drivers MAY drive on freeways (with supervision) and MAY carry passengers. Only (i) is correct. (NRTA Reg 16)',
   212: 'Outside an urban area, a vehicle may not be parked for more than 24 hours on a public road. (NRTA Reg 301)',
-  213: 'You may NOT stop your vehicle on a pavement/sidewalk at any time. Stopping on a pavement blocks pedestrian access and is prohibited. (NRTA Reg 307)',
+  213: 'You may not stop your vehicle with the front facing oncoming traffic. That is a No Stopping offence. Stopping on the pavement / sidewalk is also not a permitted stopping place. A demarcated stopping bay is a legal place to stop. (K53 / NRTA)',
   214: 'The clutch pedal (Control 8) must be depressed before selecting a gear on a manual gearbox, disconnecting engine power from the drivetrain. (K53 Vehicle Controls)',
   216: 'You may drive on the paved left shoulder only: (ii) in daytime to allow a vehicle to pass if visibility is clear for 150 m, or (iv) during a mechanical emergency such as a flat tyre. Driving on the shoulder any time (i) or on a freeway (iii) alone is not permitted. (NRTA Reg 306)',
   217: 'A double-deck bus must not exceed an overall height of 4.65 m on a public road (including any load). (NRTA Reg 244)',
@@ -54,6 +60,7 @@ export const EXPLANATIONS: Record<number, string> = {
   225: 'You may NOT overtake when nearing a blind crest (i), approaching a blind curve (ii), OR when visibility is less than 150 m due to dust or mist (iii). All three are overtaking prohibitions. (NRTA Reg 302)',
   226: 'To safely execute a gear change you must use Control 6 (gear lever) and Control 8 (clutch pedal). Press the clutch, select the gear, release the clutch smoothly. (K53 Code 10 Controls)',
   228: 'The single most important overriding rule of the road in South Africa is: KEEP TO THE LEFT SIDE OF THE ROAD AS FAR AS IS SAFE. (NRTA Reg 293)',
+  229: 'A sharp turn in a heavy vehicle needs the mirrors, steering wheel, indicator, gears, clutch, footbrake and accelerator: 1, 3, 4, 5, 6, 8, 9 and 10. You cannot complete the turn without steering. (K53 vehicle controls)',
   232: 'Tractors are strictly prohibited from driving on a South African freeway, unless actively engaged in freeway construction or maintenance. (NRTA Reg 316)',
 
   // ── CODE 10 — TEST 2 (IDs 235–288) ───────────────────────────────────────
@@ -83,6 +90,8 @@ export const EXPLANATIONS: Record<number, string> = {
   361: 'You must not park within 1.5 m of a fire hydrant on either side. This ensures emergency vehicles can always access the hydrant. (NRTA Reg 308)',
   364: 'If a person is injured or killed, NO vehicle may be moved until: (a) its position has been clearly marked on the road surface, or (b) a traffic officer has authorised removal. Moving a vehicle prematurely destroys evidence. (NRTA Sec 61)',
   365: 'Stop lamps (brake lights) must be visible to a person with normal eyesight from at least 30 m away in sunlight. (NRTA Reg 180)',
-  367: 'Outside an urban area, you must park not more than 450 mm from the left edge of the roadway. Parking further than 450 mm from the edge is an offence. (NRTA Reg 301)',
+  367: 'Outside an urban area, you may not park closer than 1 m from the left edge of the roadway unless you are in a demarcated parking bay. The 450 mm kerb rule applies inside an urban area. (K53 / NRTA)',
   368: 'A number plate must be legible to a person with normal eyesight from at least 20 m in normal daylight. (NRTA Reg 36)',
+  381: 'The general speed limit of 80 km/h outside an urban area applies to a combination of motor vehicles with a gross combination mass (GCM) exceeding 9 000 kg. A light car towing a light trailer is not restricted to 80 km/h. (NRTA Reg 293)',
+  527: 'When driving, your view of the road and of traffic to the side must be clear. You do not have to keep both hands on the steering wheel at every moment — one hand must come off to change gear, signal, or operate controls. (NRTA Reg 308)',
 }
