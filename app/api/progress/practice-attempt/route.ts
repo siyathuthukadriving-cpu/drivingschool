@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 import { loadLearnerProgress } from '@/lib/learner-progress-server'
 import type { CategoryScore } from '@/lib/learner-progress'
+import { courseDisplayTitle } from '@/lib/course-labels'
 
 type Option = 'A' | 'B' | 'C'
 
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
       course_id: courseId,
       test_number: testNumber,
       submission_key: submissionKey,
-      test_name: `${course.title} — Test ${testNumber}`,
+      test_name: `${courseDisplayTitle(course)} — Test ${testNumber}`,
       licence_code: course.code,
       score,
       total_questions: total,

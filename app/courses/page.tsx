@@ -5,20 +5,22 @@ import { hasFullAccess } from '@/lib/access'
 import LiveSessionCard from '@/components/LiveSessionCard'
 import type { Course } from '@/lib/types'
 import { SITE_URL } from '@/lib/school'
+import { courseDisplayDescription, courseDisplayTitle, formatLicenceCodeLabel } from '@/lib/course-labels'
+import FreeTest1Ctas from '@/components/FreeTest1Ctas'
 
 export const metadata: Metadata = {
-  title: "Online K53 Learners Course — Code 8 & Code 10 Practice Tests",
-  description: "South Africa's best online learners licence course. Structured K53 practice tests for Code 8 and Code 10 — road signs, rules of the road, vehicle controls. Pass your learners test first time.",
+  title: "Online K53 Learners Course — Code 8 & Code 10, 11 & 14 Practice Tests",
+  description: "South Africa's best online learners licence course. Structured K53 practice tests for Code 8 and Code 10, 11 & 14 — road signs, rules of the road, vehicle controls. Pass your learners test first time.",
   keywords: [
     "a learners course", "online learners licence course", "K53 learners course South Africa",
     "learners licence practice test", "K53 practice test", "Code 8 learners test",
-    "Code 10 learners test", "K53 road signs questions", "learners licence study online",
+    "Code 10 learners test", "Code 10, 11 & 14 learners test", "K53 road signs questions", "learners licence study online",
     "free learners course South Africa", "learners licence mock test",
   ],
   alternates: { canonical: `${SITE_URL}/courses` },
   openGraph: {
-    title: "Online K53 Learners Course — Code 8 & Code 10 | Sathuthuka Driving School",
-    description: "The best online K53 learners licence course in South Africa. Practice road signs, rules of the road and vehicle controls for Code 8 and Code 10.",
+    title: "Online K53 Learners Course — Code 8 & Code 10, 11 & 14 | Sathuthuka Driving School",
+    description: "The best online K53 learners licence course in South Africa. Practice road signs, rules of the road and vehicle controls for Code 8 and Code 10, 11 & 14.",
     url: `${SITE_URL}/courses`,
   },
 }
@@ -49,7 +51,7 @@ export default async function CoursesPage() {
       position: index + 1,
       item: {
         '@type': 'Course',
-        name: course.title,
+        name: courseDisplayTitle(course),
         description: course.description,
         url: `${SITE_URL}/courses/${course.id}`,
         provider: { '@type': 'Organization', name: 'Sathuthuka', url: SITE_URL },
@@ -106,6 +108,10 @@ export default async function CoursesPage() {
 
         {fullAccess && <LiveSessionCard className="mb-10" />}
 
+        <div className="mb-10">
+          <FreeTest1Ctas />
+        </div>
+
         {courses && courses.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2">
             {(courses as Course[]).map(course => (
@@ -115,12 +121,12 @@ export default async function CoursesPage() {
                 className="card-elevated p-7 group flex flex-col"
               >
                 <span className="inline-block text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-2.5 py-1 rounded-full mb-4 w-max">
-                  {course.code}
+                  {formatLicenceCodeLabel(course.code)}
                 </span>
                 <h2 className="text-xl font-extrabold text-gray-900 mb-2 group-hover:text-brand-700 transition-colors leading-snug">
-                  {course.title}
+                  {courseDisplayTitle(course)}
                 </h2>
-                <p className="text-gray-500 text-sm leading-relaxed flex-1 mb-5">{course.description}</p>
+                <p className="text-gray-500 text-sm leading-relaxed flex-1 mb-5">{courseDisplayDescription(course)}</p>
                 <span className="inline-flex items-center gap-1.5 text-brand-600 font-bold text-sm">
                   View tests
                   <svg viewBox="0 0 20 20" className="w-4 h-4 fill-current group-hover:translate-x-0.5 transition-transform" aria-hidden="true"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>

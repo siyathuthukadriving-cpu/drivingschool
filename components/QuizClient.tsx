@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import QuizPaywall from '@/components/QuizPaywall'
 import ResultAdvisory from '@/components/learner/ResultAdvisory'
+import Test1DiscountOffer from '@/components/Test1DiscountOffer'
 import type { QuizQuestion } from '@/lib/types'
 import { EXPLANATIONS } from '@/lib/explanations'
+import { FREE_TEST1_SECONDS, FREE_TEST1_WARN_SECONDS } from '@/lib/free-test'
 
 type Option    = 'A' | 'B' | 'C'
 type AnswerMap = Record<number, Option>
@@ -16,11 +18,14 @@ const FREE_SECONDS = 180
 interface Props {
   questions:   QuizQuestion[]
   courseTitle: string
+  courseCode:  string
   courseId:    number
   testNumber:  number
   isPremium:   boolean
   /** Server-computed seconds left in the free preview (non-premium only). */
   initialSeconds?: number
+  /** Free Code 8 / Code 10 Test 1: full test, 20-minute completion timer. */
+  freeTest1?: boolean
   /** Use separate K53 section pass marks instead of one combined percentage. */
   splitScoring?: boolean
 }
@@ -32,7 +37,7 @@ function fmtTime(secs: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 
-const FINAL_TEST_TITLE = 'Final Test Code 8, 10 and Motorcycle'
+const FINAL_TEST_CODE = 'final-k53'
 const MOTORCYCLE_TEST_C_QUESTIONS = new Set([25, 36, 38, 40, 41, 42, 43, 44, 49])
 const MOTORCYCLE_CONTROLS = [
   ['1', 'Gear lever', 'Selects gears'],
@@ -247,6 +252,8 @@ function StandardResultsScreen({
   courseTitle,
   testNumber,
   submissionKey,
+  freeTest1 = false,
+  discountQualified = false,
 }: {
   questions:   QuizQuestion[]
   answers:     AnswerMap
@@ -254,6 +261,8 @@ function StandardResultsScreen({
   courseTitle: string
   testNumber: number
   submissionKey: string
+  freeTest1?: boolean
+  discountQualified?: boolean
 }) {
   const [showReview, setShowReview] = useState(false)
 
@@ -307,6 +316,14 @@ function StandardResultsScreen({
             questionIds={questions.map(question => question.id)}
           />
         </div>
+
+        {freeTest1 && (
+          <Test1DiscountOffer
+            qualified={discountQualified}
+            courseId={courseId}
+            testNumber={testNumber}
+          />
+        )}
 
         <div className="flex gap-3 mb-6">
           <Link
@@ -387,7 +404,7 @@ function StandardResultsScreen({
 }
 
 // ── Main quiz component ───────────────────────────────────────────────────────
-export default function QuizClient({ questions, courseTitle, courseId, testNumber, isPremium, initialSeconds, splitScoring = false }: Props) {
+export default function QuizClient({ questions, courseTitle, courseCode, courseId, testNumber, isPremium, initialSeconds, freeTest1 = false, splitScoring = false }: Props) {
   const [current,  setCurrent]  = useState(0)
   const [answers,  setAnswers]  = useState<AnswerMap>({})
   const [revealed, setRevealed] = useState(false)
@@ -396,18 +413,21 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
   const [motorcycleRefresherSeen, setMotorcycleRefresherSeen] = useState(false)
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set())
   const [submissionKey] = useState(() => crypto.randomUUID())
+  const [discountQualified, setDiscountQualified] = useState(false)
+  const [discountChecked, setDiscountChecked] = useState(!freeTest1)
 
   // Timer. Paid users get an exam-style limit of 1 minute per question
-  // (auto-submits to results on expiry); free users get a 3-minute trial
-  // that then hits the paywall. Premium users can restart any time.
-  // For free users the starting value comes from the server (initialSeconds)
-  // and is reconciled with /api/quiz/session on mount so the window can't be
-  // reset by reloading or editing the client timer.
-  const totalSeconds = isPremium ? questions.length * 60 : (initialSeconds ?? FREE_SECONDS)
+  // (auto-submits to results on expiry); free Test 1 visitors get 20 minutes
+  // to complete the paper; other free users get a 3-minute trial that then
+  // hits the paywall.
+  const totalSeconds = isPremium
+    ? questions.length * 60
+    : freeTest1
+      ? (initialSeconds ?? FREE_TEST1_SECONDS)
+      : (initialSeconds ?? FREE_SECONDS)
   const [secondsLeft, setSecondsLeft] = useState(totalSeconds)
   const [lockedOut,   setLockedOut]   = useState(false)
 
-  // Authoritative free-preview timing from the server (start the window if new).
   useEffect(() => {
     if (isPremium) return
     let cancelled = false
@@ -421,7 +441,6 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
         if (cancelled || d.unlimited) return
         if (d.locked) { setLockedOut(true); return }
         if (typeof d.remaining === 'number') {
-          // Trust the server: never allow more time than it reports.
           setSecondsLeft(s => Math.min(s, d.remaining))
         }
       })
@@ -432,13 +451,33 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
   useEffect(() => {
     if (finished || lockedOut) return
     if (secondsLeft <= 0) {
-      if (isPremium) setFinished(true)   // time's up → show results
-      else           setLockedOut(true)  // free preview over → paywall
+      if (isPremium || freeTest1) setFinished(true)
+      else                        setLockedOut(true)
       return
     }
     const t = setTimeout(() => setSecondsLeft(s => s - 1), 1000)
     return () => clearTimeout(t)
-  }, [isPremium, finished, lockedOut, secondsLeft])
+  }, [isPremium, freeTest1, finished, lockedOut, secondsLeft])
+
+  useEffect(() => {
+    if (!finished || !freeTest1) return
+    let cancelled = false
+    const payload: Record<string, Option> = {}
+    for (const [id, value] of Object.entries(answers)) payload[id] = value
+    fetch('/api/quiz/free-test1/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ courseId, testNumber, answers: payload }),
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (cancelled) return
+        setDiscountQualified(Boolean(d?.qualified || d?.discountActive))
+        setDiscountChecked(true)
+      })
+      .catch(() => { if (!cancelled) setDiscountChecked(true) })
+    return () => { cancelled = true }
+  }, [finished, freeTest1, answers, courseId, testNumber])
 
   const isSplitTest = splitScoring
 
@@ -449,7 +488,7 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
         ...questions.filter(q =>  q.image_url),
       ]
     : questions
-  const isFinalTest = courseTitle === FINAL_TEST_TITLE
+  const isFinalTest = courseCode === FINAL_TEST_CODE
   const motorcycleCount = isFinalTest ? baseOrdered.filter(isMotorcycleQuestion).length : 0
   const ordered = skipMotorcycle
     ? baseOrdered.filter(question => !isMotorcycleQuestion(question))
@@ -487,6 +526,7 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
     } else {
       setCurrent(c => c + 1)
       setRevealed(false)
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
@@ -521,6 +561,8 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
         courseTitle={courseTitle}
         testNumber={testNumber}
         submissionKey={submissionKey}
+        freeTest1={freeTest1 && discountChecked}
+        discountQualified={discountQualified}
       />
     )
   }
@@ -598,20 +640,22 @@ export default function QuizClient({ questions, courseTitle, courseId, testNumbe
     <div className="min-h-screen bg-gray-50">
 
       {/* Top bar */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
+      <div className="bg-white border-b border-gray-200 sticky top-[4.25rem] z-40">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <span className="text-sm font-medium text-gray-500 truncate flex-1 min-w-0">
             {sectionLabel ?? (finalSection ? `Test ${finalSection[1]} · Question ${finalSection[2]}` : courseTitle)}
           </span>
           <span
             className={`text-xs font-bold px-2.5 py-1 rounded-full shrink-0 tabular-nums ${
-              secondsLeft <= (isPremium ? 60 : 30)
+              secondsLeft <= (freeTest1 ? FREE_TEST1_WARN_SECONDS : isPremium ? 60 : 30)
                 ? 'bg-red-100 text-red-700'
-                : isPremium ? 'bg-brand-100 text-brand-700' : 'bg-amber-100 text-amber-700'
+                : isPremium || freeTest1 ? 'bg-brand-100 text-brand-700' : 'bg-amber-100 text-amber-700'
             }`}
-            title={isPremium ? 'Time remaining' : 'Free preview time remaining'}
+            title={freeTest1 ? 'Time remaining to finish this free test' : isPremium ? 'Time remaining' : 'Free preview time remaining'}
           >
-            {isPremium ? `⏱ ${fmtTime(secondsLeft)}` : `Free sample · ⏱ ${fmtTime(secondsLeft)}`}
+            {freeTest1
+              ? `⏱ ${fmtTime(secondsLeft)}`
+              : isPremium ? `⏱ ${fmtTime(secondsLeft)}` : `Free sample · ⏱ ${fmtTime(secondsLeft)}`}
           </span>
           <span className="text-sm font-bold text-gray-700 shrink-0">
             {current + 1} <span className="text-gray-400 font-normal">/ {ordered.length}</span>

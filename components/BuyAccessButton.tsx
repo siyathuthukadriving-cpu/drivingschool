@@ -15,12 +15,13 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase-browser'
-import { ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS, PAYMENTS_PAUSED } from '@/lib/contact'
+import { ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DISCOUNT_PRICE, ACCESS_DURATION_DAYS, PAYMENTS_PAUSED } from '@/lib/contact'
 import { getAccessStatus } from '@/lib/access-cache'
 
 export default function BuyAccessButton({
   className = '',
   durationDays: durationDaysProp,
+  discountActive: discountActiveProp,
 }: {
   className?: string
   /**
@@ -29,6 +30,8 @@ export default function BuyAccessButton({
    * cannot disagree and nothing shifts after hydration.
    */
   durationDays?: number
+  /** When the page already knows the visitor holds a verified Test 1 discount. */
+  discountActive?: boolean
 }) {
   const router = useRouter()
   const supabase = useMemo(() => createClient(), [])
@@ -42,6 +45,19 @@ export default function BuyAccessButton({
   // per tab, so asking costs nothing on top of what the page already fetches.
   const [fetchedDays, setFetchedDays] = useState(ACCESS_DURATION_DAYS)
   const durationDays = durationDaysProp ?? fetchedDays
+  const [fetchedDiscount, setFetchedDiscount] = useState(false)
+  const discountActive = discountActiveProp ?? fetchedDiscount
+  const payablePrice = discountActive ? ACCESS_DISCOUNT_PRICE : ACCESS_PRICE
+
+  useEffect(() => {
+    if (discountActiveProp != null) return
+    let cancelled = false
+    fetch('/api/test1-discount', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => { if (!cancelled && d?.active) setFetchedDiscount(true) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [discountActiveProp])
   useEffect(() => {
     if (durationDaysProp != null) return          // the page already knows
     let cancelled = false
@@ -112,8 +128,8 @@ export default function BuyAccessButton({
           disabled
           className="flex items-center justify-center gap-2 w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl opacity-50 cursor-not-allowed"
         >
-          💳 Pay <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>
-          <span>{ACCESS_PRICE}</span>
+          💳 Pay {discountActive && <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>}
+          <span>{payablePrice}</span>
           <span className="font-normal opacity-80">by card</span>
         </button>
         <p className="text-xs text-gray-500 mt-2 text-center">Card payments open soon — please pay via WhatsApp for now.</p>
@@ -132,8 +148,8 @@ export default function BuyAccessButton({
           'Redirecting to payment…'
         ) : (
           <>
-            Pay <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>
-            <span>{ACCESS_PRICE}</span>
+            Pay {discountActive && <span className="line-through opacity-70 font-normal">{ACCESS_PRICE_ORIGINAL}</span>}
+            <span>{payablePrice}</span>
             <span className="font-normal opacity-80">· {durationDays} days · by card</span>
           </>
         )}

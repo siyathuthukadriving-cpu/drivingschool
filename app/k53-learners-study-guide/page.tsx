@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/school'
+import FreeTest1Ctas from '@/components/FreeTest1Ctas'
 
 const BASE_URL = SITE_URL
 const PAGE_URL = `${BASE_URL}/k53-learners-study-guide`
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     'K53 study material South Africa',
     'learners licence pass marks',
     'Code 1 Code 2 Code 3 learners licence',
-    'Code 8 Code 10 Code 14 learners test',
+    'Code 8 Code 10 Code 11 Code 14 learners test',
     'how to book learners licence test',
   ],
   alternates: { canonical: PAGE_URL },
@@ -201,7 +202,7 @@ export default function K53StudyGuidePage() {
             </li>
           </ul>
           <p className="mt-5 text-sm leading-6 text-gray-600">
-            <strong>About Code 8, Code 10 and Code 14:</strong> these are familiar market terms for driving licence
+            <strong>About Code 8 and Code 10, 11 &amp; 14:</strong> these are familiar market terms for driving licence
             classes. People often use them when searching for learner material. The official learner&apos;s licence categories
             shown during application are Code 1, Code 2 and Code 3, so confirm the correct category with your DLTC.
           </p>
@@ -225,6 +226,10 @@ export default function K53StudyGuidePage() {
             <span aria-hidden="true" className="text-gray-300">•</span>
             <Link href="/centers" className="font-semibold text-brand-700 hover:underline">Find a learner&apos;s licence testing centre near you</Link>
           </div>
+        </section>
+
+        <section className="mt-14">
+          <FreeTest1Ctas />
         </section>
 
         <section aria-labelledby="study-next" className="mt-14 rounded-3xl bg-brand-50 p-6 sm:p-8">

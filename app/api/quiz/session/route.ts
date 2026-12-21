@@ -1,13 +1,14 @@
 /**
  * POST /api/quiz/session
  *
- * Starts (or resumes) the server-side free-preview timer for a test and
- * returns the authoritative seconds remaining. Called by QuizClient on mount
- * for non-premium users.
+ * Starts (or resumes) the server-side timer for a test and returns the
+ * authoritative seconds remaining. Called by QuizClient on mount for
+ * non-premium users.
  *
  * - Premium users → { unlimited: true } (never timed).
- * - Logged-in free users → session keyed by user_id (survives cookie clears).
- * - Anonymous users → session keyed by an httpOnly `qz_sid` cookie.
+ * - Free Code 8 / Code 10 Test 1 → 20-minute completion window. An expired
+ *   window is reset so the learner can retry.
+ * - Other tests → 3-minute free preview, then locked.
  *
  * Body: { courseId: number, testNumber: number }
  */
@@ -18,10 +19,11 @@ import { createClient } from '@/lib/supabase-server'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { hasQuizAccess } from '@/lib/access'
 import { FREE_PREVIEW_SECONDS, ANON_COOKIE } from '@/lib/quiz-session'
+import { FREE_TEST1_SECONDS, isFreeLearnersTest1 } from '@/lib/free-test'
 
-function remainingFrom(startedAtIso: string): number {
+function remainingFrom(startedAtIso: string, durationSeconds: number): number {
   const elapsed = (Date.now() - new Date(startedAtIso).getTime()) / 1000
-  return Math.max(0, Math.ceil(FREE_PREVIEW_SECONDS - elapsed))
+  return Math.max(0, Math.ceil(durationSeconds - elapsed))
 }
 
 export async function POST(req: NextRequest) {
@@ -36,13 +38,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'courseId and testNumber are required.' }, { status: 400 })
   }
 
-  // Full-access users are never timed.
   if (await hasQuizAccess()) return NextResponse.json({ unlimited: true })
+
+  const admin = createAdminClient()
+  const { data: course } = await admin.from('courses').select('code').eq('id', courseId).maybeSingle()
+  const freeTest1 = isFreeLearnersTest1(course?.code, testNumber)
+  const durationSeconds = freeTest1 ? FREE_TEST1_SECONDS : FREE_PREVIEW_SECONDS
 
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  // Identify anonymous visitors with an httpOnly cookie (issued here).
   let sid = cookies().get(ANON_COOKIE)?.value
   if (!user && !sid) {
     sid = randomUUID()
@@ -54,11 +59,9 @@ export async function POST(req: NextRequest) {
     })
   }
 
-  const admin = createAdminClient()
-  const match = (q: any) =>
-    user ? q.eq('user_id', user.id) : q.eq('session_key', sid)
+  const match = <T extends { eq: (column: string, value: string) => T }>(q: T): T =>
+    user ? q.eq('user_id', user.id) : q.eq('session_key', sid!)
 
-  // Look for an existing window for this identity + test.
   const { data: existing, error: selectErr } = await match(
     admin.from('quiz_sessions')
       .select('started_at')
@@ -67,17 +70,23 @@ export async function POST(req: NextRequest) {
       .limit(1),
   ).maybeSingle()
 
-  // PGRST205 = table not in PostgREST schema cache (cold-start race or missing migration).
-  // Fail open so the user gets a fresh preview rather than a broken quiz.
   if (selectErr && (selectErr.code === 'PGRST205' || selectErr.message?.includes('schema cache'))) {
     console.error('[quiz/session] schema cache miss for quiz_sessions — failing open:', selectErr.message)
-    return NextResponse.json({ remaining: FREE_PREVIEW_SECONDS, locked: false })
+    return NextResponse.json({ remaining: durationSeconds, locked: false, freeTest1 })
   }
 
   let startedAt = existing?.started_at as string | undefined
 
+  if (startedAt && freeTest1 && remainingFrom(startedAt, durationSeconds) <= 0) {
+    const { data: reset } = await match(
+      admin.from('quiz_sessions')
+        .update({ started_at: new Date().toISOString() })
+        .eq('course_id', courseId)
+        .eq('test_number', testNumber),
+    ).select('started_at').maybeSingle()
+    startedAt = reset?.started_at ?? new Date().toISOString()
+  }
 
-  // None yet → create one starting now.
   if (!startedAt) {
     const { data: inserted, error } = await admin
       .from('quiz_sessions')
@@ -91,7 +100,6 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
 
     if (error) {
-      // 23505 = a concurrent request already created it; re-read.
       if (error.code === '23505') {
         const { data: again } = await match(
           admin.from('quiz_sessions')
@@ -103,14 +111,17 @@ export async function POST(req: NextRequest) {
         startedAt = again?.started_at
       } else {
         console.error('[quiz/session] insert error:', error.message)
-        // Fail open with a fresh full preview rather than blocking the user.
-        return NextResponse.json({ remaining: FREE_PREVIEW_SECONDS, locked: false })
+        return NextResponse.json({ remaining: durationSeconds, locked: false, freeTest1 })
       }
     } else {
       startedAt = inserted?.started_at
     }
   }
 
-  const remaining = startedAt ? remainingFrom(startedAt) : FREE_PREVIEW_SECONDS
-  return NextResponse.json({ remaining, locked: remaining <= 0 })
+  const remaining = startedAt ? remainingFrom(startedAt, durationSeconds) : durationSeconds
+  return NextResponse.json({
+    remaining,
+    locked: freeTest1 ? false : remaining <= 0,
+    freeTest1,
+  })
 }

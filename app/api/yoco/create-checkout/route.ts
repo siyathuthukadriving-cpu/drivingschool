@@ -17,8 +17,9 @@ import { createAdminClient } from '@/lib/supabase-admin'
 import { createYocoCheckout } from '@/lib/yoco'
 import { REF_COOKIE } from '@/lib/referral'
 import { attributionMetadata, resolveAffiliateAttribution } from '@/lib/affiliate-attribution'
-import { ACCESS_PRICE_CENTS, PAYMENTS_PAUSED } from '@/lib/contact'
+import { ACCESS_PRICE_CENTS, ACCESS_DISCOUNT_PRICE_CENTS, PAYMENTS_PAUSED } from '@/lib/contact'
 import { accessDurationDaysFor } from '@/lib/entitlement'
+import { hasTest1Discount } from '@/lib/test1-discount'
 import { SITE_URL } from '@/lib/school'
 
 /**
@@ -96,13 +97,25 @@ export async function POST(req: NextRequest) {
     }, { status: 503 })
   }
 
+  // Price is decided only on the server. A signed Test 1 discount cookie
+  // unlocks R150; URL parameters such as ?price=150 are ignored.
+  const discountActive = hasTest1Discount()
+  const amountInCents = discountActive ? ACCESS_DISCOUNT_PRICE_CENTS : ACCESS_PRICE_CENTS
+
   try {
     const checkout = await createYocoCheckout({
-      amountInCents: ACCESS_PRICE_CENTS,
+      amountInCents,
       successUrl: `${BASE_URL}/subscribe/success`,
       cancelUrl:  `${BASE_URL}/pricing`,
       failureUrl: `${BASE_URL}/subscribe/failed`,
-      metadata: { userId: user.id, durationDays: String(durationDays), product: `full-access-${durationDays}day`, ...affiliateMeta },
+      metadata: {
+        userId: user.id,
+        durationDays: String(durationDays),
+        product: `full-access-${durationDays}day`,
+        priceCents: String(amountInCents),
+        discount: discountActive ? 'test1-80' : 'none',
+        ...affiliateMeta,
+      },
     })
 
     // Map the checkout to this account so access can be granted on return even

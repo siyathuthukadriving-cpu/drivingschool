@@ -7,7 +7,7 @@
  */
 import Link from 'next/link'
 import BuyAccessButton from '@/components/BuyAccessButton'
-import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS } from '@/lib/contact'
+import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_DURATION_DAYS } from '@/lib/contact'
 
 const FEATURES = [
   { icon: '📝', label: 'Unlimited timed practice tests', sub: '1 minute per question — just like the real exam' },
@@ -28,9 +28,8 @@ export default function QuizPaywall({ courseId }: { courseId: number }) {
           <h1 className="text-2xl font-extrabold mb-1">Your 3-minute trial has ended</h1>
           <p className="text-brand-200 text-sm">
             Get full access for{' '}
-            <span className="line-through text-brand-300 mr-1">{ACCESS_PRICE_ORIGINAL}</span>
             <strong className="text-white text-lg">{ACCESS_PRICE}</strong>
-            {' '}· {ACCESS_DURATION_DAYS} days
+            {' '}· {ACCESS_DURATION_DAYS} days. Score 80% on free Test 1 to unlock R150.
           </p>
         </div>
 

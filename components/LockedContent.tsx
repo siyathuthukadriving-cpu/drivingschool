@@ -5,7 +5,7 @@
  */
 import Link from 'next/link'
 import BuyAccessButton from '@/components/BuyAccessButton'
-import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS } from '@/lib/contact'
+import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_DURATION_DAYS } from '@/lib/contact'
 
 export default function LockedContent({
   feature,
@@ -27,7 +27,6 @@ export default function LockedContent({
           <li className="flex gap-2">
             <span className="text-green-600">✓</span>
             <span>
-              <span className="line-through text-gray-400 mr-1">{ACCESS_PRICE_ORIGINAL}</span>
               <strong className="text-brand-700">{ACCESS_PRICE}</strong>
               {' '}· {ACCESS_DURATION_DAYS} days full access
             </span>

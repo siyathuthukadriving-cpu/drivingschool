@@ -237,7 +237,7 @@ function crossCodeMessage(main: LicenceCode | null, counts: Record<LicenceCode, 
     ? ' Code 14 is also available as optional advanced practice; keep your selected code as your main path.'
     : ''
   if (main === 'code8' && counts.code10 === 0) {
-    return `Extra preparation: try a Code 10 practice test too. Road-sign and rules-of-the-road knowledge overlaps, while some vehicle-control questions differ.${advanced}`
+    return `Extra preparation: try a Code 10, 11 & 14 practice test too. Road-sign and rules-of-the-road knowledge overlaps, while some vehicle-control questions differ.${advanced}`
   }
   if (main === 'code10' && counts.code8 === 0) {
     return `Extra preparation: try a Code 8 practice test too. Road-sign and rules-of-the-road knowledge overlaps, while some vehicle-control questions differ.${advanced}`
@@ -262,4 +262,5 @@ function weakestAcrossAttempts(attempts: PracticeAttempt[]): string | null {
     .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))[0]?.[0] ?? null
 }
 
-export const formatLicenceCode = (code: string) => code.replace('code', 'Code ')
+export const formatLicenceCode = (code: string) =>
+  code === 'code10' ? 'Code 10, 11 & 14' : code.replace('code', 'Code ')
