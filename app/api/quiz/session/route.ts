@@ -6,8 +6,8 @@
  * non-premium users.
  *
  * - Premium users → { unlimited: true } (never timed).
- * - Free Code 8 / Code 10 Test 1 → 20-minute completion window. An expired
- *   window is reset so the learner can retry.
+ * - Free Code 8 / Code 10 Test 1 → a fresh 20-minute window every time the
+ *   test is opened (answers are not kept between visits, so neither is time).
  * - Other tests → 3-minute free preview, then locked.
  *
  * Body: { courseId: number, testNumber: number }
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
 
   let startedAt = existing?.started_at as string | undefined
 
-  if (startedAt && freeTest1 && remainingFrom(startedAt, durationSeconds) <= 0) {
+  if (startedAt && freeTest1) {
     const { data: reset } = await match(
       admin.from('quiz_sessions')
         .update({ started_at: new Date().toISOString() })

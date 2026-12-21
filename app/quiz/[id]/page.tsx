@@ -64,8 +64,8 @@ export default async function QuizPage({ params, searchParams }: Props) {
     if (timing.locked) return <QuizPaywall courseId={c.id} />
     initialSeconds = timing.remaining
   } else if (freeTest1) {
-    const timing = await readQuizTiming(c.id, testNumber, FREE_TEST1_SECONDS)
-    initialSeconds = timing.remaining > 0 ? timing.remaining : FREE_TEST1_SECONDS
+    // Free Test 1 is a fresh 20-minute sitting every time it is opened.
+    initialSeconds = FREE_TEST1_SECONDS
   }
 
   return (
