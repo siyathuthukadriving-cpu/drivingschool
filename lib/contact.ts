@@ -7,8 +7,8 @@ import { SITE_URL } from './school'
  * 60 days of full access.
  */
 export const WHATSAPP_NUMBER = '27631721259'           // +27 63 172 1259 (payments)
-export const WHATSAPP_MESSAGE = "I'm interested in buying the learner's licence course for R200."
-export const WHATSAPP_DISCOUNT_MESSAGE = "I scored 80% or higher on Test 1 and would like the R50 discount — R150 instead of R200 for the learner's licence course."
+export const WHATSAPP_MESSAGE = "I'm interested in buying the learner's licence course for R180."
+export const WHATSAPP_DISCOUNT_MESSAGE = "I scored 80% or higher on Test 1 and would like the R50 discount — R130 instead of R180 for the learner's licence course."
 export const WHATSAPP_URL =
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 export const WHATSAPP_DISCOUNT_URL =
@@ -71,11 +71,11 @@ export function isFreePromoActive(): boolean {
 }
 
 /** Standard price for full access. */
-export const ACCESS_PRICE = 'R200'
-export const ACCESS_PRICE_CENTS = 20000           // R200.00 in ZAR cents (Yoco)
+export const ACCESS_PRICE = 'R180'
+export const ACCESS_PRICE_CENTS = 18000           // R180.00 in ZAR cents (Yoco)
 /** Price after a verified 80%+ score on Code 8 or Code 10 Test 1. */
-export const ACCESS_DISCOUNT_PRICE = 'R150'
-export const ACCESS_DISCOUNT_PRICE_CENTS = 15000  // R150.00 in ZAR cents (Yoco)
+export const ACCESS_DISCOUNT_PRICE = 'R130'
+export const ACCESS_DISCOUNT_PRICE_CENTS = 13000  // R130.00 in ZAR cents (Yoco)
 /**
  * Every price we have ever charged for full access, in cents. A checkout is
  * created at the price current at that moment, but may be PAID after a price
@@ -84,10 +84,10 @@ export const ACCESS_DISCOUNT_PRICE_CENTS = 15000  // R150.00 in ZAR cents (Yoco)
  * old price here whenever ACCESS_PRICE_CENTS changes.
  */
 export const ACCEPTED_ACCESS_PRICES_CENTS: readonly number[] = [
-  ACCESS_PRICE_CENTS, ACCESS_DISCOUNT_PRICE_CENTS, 12900, 9900, 13900,
+  ACCESS_PRICE_CENTS, ACCESS_DISCOUNT_PRICE_CENTS, 20000, 15000, 12900, 9900, 13900,
 ]
-export const ACCESS_PRICE_ORIGINAL = 'R200'       // shown struck-through when the Test 1 discount applies
-export const ACCESS_DISCOUNT_LABEL = 'Save R50'   // (R200 − R150); 25% off
+export const ACCESS_PRICE_ORIGINAL = 'R180'       // shown struck-through when the Test 1 discount applies
+export const ACCESS_DISCOUNT_LABEL = 'Save R50'   // (R180 − R130); about 28% off
 /**
  * How long one full-access purchase lasts.
  *

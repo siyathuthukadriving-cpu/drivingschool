@@ -29,7 +29,7 @@ export default function QuizPaywall({ courseId }: { courseId: number }) {
           <p className="text-brand-200 text-sm">
             Get full access for{' '}
             <strong className="text-white text-lg">{ACCESS_PRICE}</strong>
-            {' '}· {ACCESS_DURATION_DAYS} days. Score 80% on free Test 1 to unlock R150.
+            {' '}· {ACCESS_DURATION_DAYS} days. Score 80% on free Test 1 to unlock R130.
           </p>
         </div>
 

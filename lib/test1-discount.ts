@@ -3,7 +3,7 @@
  *
  * The cookie is issued only after the server scores a Code 8 or Code 10
  * Test 1 submission. Checkout reads this cookie; a client cannot unlock
- * R150 by passing a price in the URL.
+ * R130 by passing a price in the URL.
  *
  * Signing secret, in order:
  *   TEST1_DISCOUNT_SECRET  (optional)
