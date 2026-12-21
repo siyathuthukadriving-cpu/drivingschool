@@ -3,16 +3,17 @@ import Link from 'next/link'
 import BookSlideshow from '@/components/BookSlideshow'
 import BuyAccessButton from '@/components/BuyAccessButton'
 import GamificationTeaser from '@/components/GamificationTeaser'
+import FreeTest1Ctas from '@/components/FreeTest1Ctas'
 import PracticeHero from '@/components/PracticeHero'
 import { hasFullAccess } from '@/lib/access'
-import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL, ACCESS_DURATION_DAYS } from '@/lib/contact'
+import { WHATSAPP_URL, ACCESS_PRICE, ACCESS_DURATION_DAYS } from '@/lib/contact'
 import { SITE_URL } from '@/lib/school'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Free K53 Learner's Licence Practice Tests South Africa",
-  description: "Study for your South African learner's licence with free K53 practice tests. Covers road signs, vehicle controls, and rules of the road for Code 8, Code 10 and Code 14. Pass first time.",
+  description: "Study for your South African learner's licence with free K53 practice tests. Covers road signs, vehicle controls, and rules of the road for Code 8 and Code 10, 11 & 14. Pass first time.",
   keywords: [
     "learners licence test South Africa", "K53 practice test", "free learners licence test",
     "K53 questions and answers", "learners licence road signs", "learners licence rules of the road",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/practice` },
   openGraph: {
     title: "Free K53 Learner's Licence Practice Tests | Sathuthuka Driving School",
-    description: "Pass your South African learner's licence first time. Free K53 practice tests for Code 8, Code 10 and Code 14 — road signs, vehicle controls, rules of the road.",
+    description: "Pass your South African learner's licence first time. Free K53 practice tests for Code 8 and Code 10, 11 & 14 — road signs, vehicle controls, rules of the road.",
     url: `${SITE_URL}/practice`,
   },
 }
@@ -121,6 +122,10 @@ export default async function Home() {
 
       {/* ─── Hero ─── */}
       <PracticeHero />
+
+      <section className="section-container pt-10">
+        <FreeTest1Ctas />
+      </section>
 
       {/* ─── Feature cards ─── */}
       <section className="py-14 sm:py-20 -mt-2">
@@ -271,7 +276,6 @@ export default async function Home() {
               </div>
               <p className="text-gray-600 mb-6">
                 These 122 study slides are for full-access members. Unlock everything for{' '}
-                <span className="line-through text-gray-400">{ACCESS_PRICE_ORIGINAL}</span>{' '}
                 <strong className="text-brand-700">{ACCESS_PRICE}</strong>{' '}
                 ({ACCESS_DURATION_DAYS} days).
               </p>

@@ -2,11 +2,12 @@ import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { hasQuizAccess } from '@/lib/access'
 import { readQuizTiming } from '@/lib/quiz-session'
+import { FREE_TEST1_SECONDS, isFreeLearnersTest1 } from '@/lib/free-test'
+import { courseDisplayTitle } from '@/lib/course-labels'
 import QuizClient from '@/components/QuizClient'
 import QuizPaywall from '@/components/QuizPaywall'
 import type { Course, QuizQuestion } from '@/lib/types'
 
-// Per-visitor paywall state (reads cookies) — must render dynamically.
 export const dynamic = 'force-dynamic'
 
 interface Props {
@@ -17,8 +18,6 @@ interface Props {
 export default async function QuizPage({ params, searchParams }: Props) {
   const testNumber = Number(searchParams.test ?? 1)
 
-  // Paid members practise without limits; everyone else gets a 3-minute trial
-  // on each test, then the payment options.
   const premium = await hasQuizAccess()
 
   const { data: course, error: courseError } = await supabase
@@ -56,25 +55,29 @@ export default async function QuizPage({ params, searchParams }: Props) {
   }
 
   const c = course as Course
+  const displayTitle = courseDisplayTitle(c)
+  const freeTest1 = !premium && isFreeLearnersTest1(c.code, testNumber)
 
-  // Server-side trial enforcement: once a visitor's 3 minutes on this test are
-  // used up, render the payment options here, so a reload or a tampered
-  // client timer can't get past it.
   let initialSeconds: number | undefined
-  if (!premium) {
+  if (!premium && !freeTest1) {
     const timing = await readQuizTiming(c.id, testNumber)
     if (timing.locked) return <QuizPaywall courseId={c.id} />
     initialSeconds = timing.remaining
+  } else if (freeTest1) {
+    const timing = await readQuizTiming(c.id, testNumber, FREE_TEST1_SECONDS)
+    initialSeconds = timing.remaining > 0 ? timing.remaining : FREE_TEST1_SECONDS
   }
 
   return (
     <QuizClient
       questions={questions as QuizQuestion[]}
-      courseTitle={c.title}
+      courseTitle={displayTitle}
+      courseCode={c.code}
       courseId={c.id}
       testNumber={testNumber}
       isPremium={premium}
       initialSeconds={initialSeconds}
+      freeTest1={freeTest1}
       splitScoring={testNumber === 2 && ['code8', 'code10'].includes(c.code)}
     />
   )

@@ -16,6 +16,7 @@ import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase-server'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { hasQuizAccess } from '@/lib/access'
+import { FREE_TEST1_SECONDS } from '@/lib/free-test'
 
 export const FREE_PREVIEW_SECONDS = 180   // 3-minute trial, once per test
 export const ANON_COOKIE = 'qz_sid'
@@ -28,16 +29,20 @@ export interface QuizTiming {
 }
 
 /** Seconds left given a start timestamp. */
-function remainingFrom(startedAtIso: string): number {
+function remainingFrom(startedAtIso: string, durationSeconds: number): number {
   const elapsed = (Date.now() - new Date(startedAtIso).getTime()) / 1000
-  return Math.max(0, Math.ceil(FREE_PREVIEW_SECONDS - elapsed))
+  return Math.max(0, Math.ceil(durationSeconds - elapsed))
 }
 
 /**
  * Read-only timing for the current visitor + test. Does NOT create a session
  * or set cookies — safe inside a Server Component render.
  */
-export async function readQuizTiming(courseId: number, testNumber: number): Promise<QuizTiming> {
+export async function readQuizTiming(
+  courseId: number,
+  testNumber: number,
+  durationSeconds = FREE_PREVIEW_SECONDS,
+): Promise<QuizTiming> {
   if (await hasQuizAccess()) {
     return { premium: true, locked: false, remaining: 0, exists: true }
   }
@@ -48,7 +53,7 @@ export async function readQuizTiming(courseId: number, testNumber: number): Prom
 
   // No identity yet → no session can exist; full preview ahead.
   if (!user && !sid) {
-    return { premium: false, locked: false, remaining: FREE_PREVIEW_SECONDS, exists: false }
+    return { premium: false, locked: false, remaining: durationSeconds, exists: false }
   }
 
   const admin = createAdminClient()
@@ -63,9 +68,11 @@ export async function readQuizTiming(courseId: number, testNumber: number): Prom
 
   const { data } = await query.maybeSingle()
   if (!data) {
-    return { premium: false, locked: false, remaining: FREE_PREVIEW_SECONDS, exists: false }
+    return { premium: false, locked: false, remaining: durationSeconds, exists: false }
   }
 
-  const remaining = remainingFrom(data.started_at)
+  const remaining = remainingFrom(data.started_at, durationSeconds)
   return { premium: false, locked: remaining <= 0, remaining, exists: true }
 }
+
+export { FREE_TEST1_SECONDS }

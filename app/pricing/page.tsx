@@ -1,12 +1,14 @@
 import Link from 'next/link'
 import BuyAccessButton from '@/components/BuyAccessButton'
+import FreeTest1Ctas from '@/components/FreeTest1Ctas'
 import { createClient } from '@/lib/supabase-server'
 import { createAdminClient } from '@/lib/supabase-admin'
 import { accessDurationDaysFor } from '@/lib/entitlement'
 import {
-  WHATSAPP_URL, WHATSAPP_QUERIES_URL, PAYMENTS_PAUSED, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL,
-  ACCESS_DISCOUNT_LABEL, ACCESS_DURATION_DAYS,
+  WHATSAPP_URL, WHATSAPP_DISCOUNT_URL, WHATSAPP_QUERIES_URL, PAYMENTS_PAUSED, ACCESS_PRICE, ACCESS_PRICE_ORIGINAL,
+  ACCESS_DISCOUNT_PRICE, ACCESS_DISCOUNT_LABEL, ACCESS_DURATION_DAYS,
 } from '@/lib/contact'
+import { hasTest1Discount } from '@/lib/test1-discount'
 import { SITE_URL } from '@/lib/school'
 
 export const metadata = {
@@ -15,8 +17,10 @@ export const metadata = {
   alternates: { canonical: `${SITE_URL}/pricing` },
 }
 
+export const dynamic = 'force-dynamic'
+
 const FEATURES = [
-  'Unlimited timed practice tests (Code 8 & Code 10)',
+  'Unlimited timed practice tests (Code 8 & Code 10, 11 & 14)',
   'Full Live Notes — Road Signs Manual + Rules of the Road',
   'All study resources & PDFs',
   'All study videos',
@@ -34,7 +38,7 @@ const productSchema = {
     '@type': 'Offer',
     url: `${SITE_URL}/pricing`,
     priceCurrency: 'ZAR',
-    price: '150.00',
+    price: '200.00',
     availability: 'https://schema.org/InStock',
   },
 }
@@ -65,6 +69,9 @@ export default async function PricingPage({
 }) {
   const isPrequalified = searchParams?.account === 'prequalified'
   const durationDays = await resolveDurationDays()
+  const discountActive = hasTest1Discount()
+  const payablePrice = discountActive ? ACCESS_DISCOUNT_PRICE : ACCESS_PRICE
+  const whatsappHref = discountActive ? WHATSAPP_DISCOUNT_URL : WHATSAPP_URL
 
   return (
     <main className="bg-gray-50 min-h-screen">
@@ -73,16 +80,21 @@ export default async function PricingPage({
         <span className="text-xs font-bold tracking-widest uppercase text-brand-200 block mb-3">Sathuthuka</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold mb-3 leading-tight">Prepare to Pass Your K53 the First Time</h1>
         <p className="text-brand-100 text-base sm:text-lg max-w-xl mx-auto">
-          Try any test free for 3 minutes. Unlock everything for{' '}
-          <span className="line-through opacity-60 mr-1">{ACCESS_PRICE_ORIGINAL}</span>
-          <span className="font-extrabold text-white">{ACCESS_PRICE}</span>.
+          Code 8 Test 1 and Code 10, 11 &amp; 14 Test 1 are free. Unlock everything for{' '}
+          {discountActive && <span className="line-through opacity-60 mr-1">{ACCESS_PRICE_ORIGINAL}</span>}
+          <span className="font-extrabold text-white">{payablePrice}</span>.
         </p>
-        <span className="inline-block mt-3 bg-yellow-300 text-brand-900 text-xs font-extrabold tracking-wide uppercase px-3 py-1 rounded-full">
-          Special · {ACCESS_DISCOUNT_LABEL}
-        </span>
+        {discountActive && (
+          <span className="inline-block mt-3 bg-yellow-300 text-brand-900 text-xs font-extrabold tracking-wide uppercase px-3 py-1 rounded-full">
+            Test 1 reward · {ACCESS_DISCOUNT_LABEL}
+          </span>
+        )}
       </div>
 
       <div className="max-w-md mx-auto px-4 py-10">
+        <div className="mb-6">
+          <FreeTest1Ctas />
+        </div>
         {isPrequalified && (
           <div className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">
             <p className="font-bold">Your pre-qualified account is ready.</p>
@@ -90,20 +102,23 @@ export default async function PricingPage({
           </div>
         )}
         <div className="relative bg-white rounded-2xl border-2 border-brand-600 shadow-lg p-7">
-          {/* Discount ribbon */}
-          <span className="absolute -top-3 right-5 bg-red-600 text-white text-xs font-extrabold tracking-wider uppercase px-3 py-1 rounded-full shadow">
-            {ACCESS_DISCOUNT_LABEL}
-          </span>
+          {discountActive && (
+            <span className="absolute -top-3 right-5 bg-red-600 text-white text-xs font-extrabold tracking-wider uppercase px-3 py-1 rounded-full shadow">
+              {ACCESS_DISCOUNT_LABEL}
+            </span>
+          )}
 
           <div className="text-center mb-5">
             <div className="text-xs font-bold text-brand-600 uppercase tracking-widest mb-1">Full Access</div>
             <div className="flex items-end justify-center gap-2">
-              <span className="text-2xl font-semibold text-gray-400 line-through mb-1">{ACCESS_PRICE_ORIGINAL}</span>
-              <span className="text-4xl font-extrabold text-brand-700">{ACCESS_PRICE}</span>
+              {discountActive && <span className="text-2xl font-semibold text-gray-400 line-through mb-1">{ACCESS_PRICE_ORIGINAL}</span>}
+              <span className="text-4xl font-extrabold text-brand-700">{payablePrice}</span>
               <span className="text-sm text-gray-400 mb-1">/ {durationDays} days</span>
             </div>
             <p className="text-xs font-semibold text-red-600 mt-1">
-              Limited-time price — down from {ACCESS_PRICE_ORIGINAL}
+              {discountActive
+                ? `Your Test 1 score unlocked ${ACCESS_DISCOUNT_PRICE} — down from ${ACCESS_PRICE_ORIGINAL}`
+                : `Score 80% on free Test 1 to unlock ${ACCESS_DISCOUNT_PRICE}`}
             </p>
           </div>
 
@@ -116,7 +131,7 @@ export default async function PricingPage({
           </ul>
 
           {/* Primary: pay online with card */}
-          <BuyAccessButton durationDays={durationDays} />
+          <BuyAccessButton durationDays={durationDays} discountActive={discountActive} />
 
           {/* Alternative: WhatsApp */}
           <div className="flex items-center gap-3 my-4">
@@ -125,7 +140,7 @@ export default async function PricingPage({
             <span className="flex-1 h-px bg-gray-200" />
           </div>
           <a
-            href={WHATSAPP_URL}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full border-2 border-green-600 text-green-700 font-semibold py-3 rounded-xl hover:bg-green-50 transition-colors"

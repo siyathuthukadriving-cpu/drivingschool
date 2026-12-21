@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ContactDetails from '@/components/ContactDetails'
 import FloatingWhatsApp from '@/components/FloatingWhatsApp'
+import FreeTest1Ctas from '@/components/FreeTest1Ctas'
 import Hero from '@/components/Hero'
 import SchoolHeader from '@/components/SchoolHeader'
 import WhatsAppIcon from '@/components/WhatsAppIcon'
@@ -105,6 +106,12 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="pt-10 sm:pt-14">
+        <div className="section-container">
+          <FreeTest1Ctas />
+        </div>
+      </section>
+
       {/* ─── About ─── */}
       <section id="about" className="scroll-mt-6 py-16 sm:py-24">
         <div className="section-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -204,7 +211,7 @@ export default function Home() {
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent-300">Learner’s licence prep</p>
                 <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">Practise for your K53 learner’s online</h2>
                 <p className="mt-3 text-gray-300">
-                  Exam-style practice tests, a free study guide, live notes and videos for Code 8, Code 10 and Code 14.
+                  Exam-style practice tests, a free study guide, live notes and videos for Code 8 and Code 10, 11 &amp; 14.
                 </p>
               </div>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">

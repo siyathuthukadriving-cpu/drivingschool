@@ -29,7 +29,7 @@ export default function PracticeHero() {
           Practise for your K53 learner’s licence online
         </h1>
         <p className="mt-5 text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-          Exam-style practice tests covering road signs, vehicle controls and rules of the road for Code 8, Code 10 and Code 14.
+          Exam-style practice tests covering road signs, vehicle controls and rules of the road for Code 8 and Code 10, 11 &amp; 14.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
           <Link
@@ -47,7 +47,7 @@ export default function PracticeHero() {
           </Link>
         </div>
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="What is included">
-          {['Code 8, 10 & 14', 'Road signs', 'Vehicle controls', 'Rules of the road', 'Live Notes'].map(item => (
+          {['Code 8', 'Code 10, 11 & 14', 'Road signs', 'Vehicle controls', 'Rules of the road', 'Live Notes'].map(item => (
             <li key={item} className="text-xs sm:text-sm font-semibold text-white/90 border border-white/20 bg-white/5 rounded-full px-3.5 py-1.5">
               {item}
             </li>

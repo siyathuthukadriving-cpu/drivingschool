@@ -2,9 +2,21 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import type { Course } from '@/lib/types'
+import { courseDisplayDescription, courseDisplayTitle, formatLicenceCodeLabel } from '@/lib/course-labels'
+import { isFreeLearnersTest1 } from '@/lib/free-test'
 
 // Course data is public and changes rarely — cache for 1 hour, revalidate in background.
 export const revalidate = 3600
+
+export async function generateMetadata({ params }: Props) {
+  const { data: course } = await supabase
+    .from('courses')
+    .select('code, title')
+    .eq('id', params.id)
+    .maybeSingle()
+  if (!course) return { title: 'Practice test' }
+  return { title: courseDisplayTitle(course) }
+}
 
 interface Props {
   params: { id: string }
@@ -75,16 +87,18 @@ export default async function CoursePage({ params }: Props) {
 
       {/* Course header */}
       <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm mb-8">
-        <div className="text-xs font-bold text-brand-600 uppercase tracking-widest mb-3">{c.code}</div>
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-3">{c.title}</h1>
-        <p className="text-gray-500 leading-relaxed">{c.description}</p>
+        <div className="text-xs font-bold text-brand-600 uppercase tracking-widest mb-3">{formatLicenceCodeLabel(c.code)}</div>
+        <h1 className="text-3xl font-extrabold text-gray-900 mb-3">{courseDisplayTitle(c)}</h1>
+        <p className="text-gray-500 leading-relaxed">{courseDisplayDescription(c)}</p>
       </div>
 
       {/* Tests */}
       <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
         <h2 className="font-bold text-lg text-gray-900 mb-4">Available Tests</h2>
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>Not subscribed?</strong> Every test has a free 3-minute trial. After that, pay by card or via WhatsApp to keep practising.</div>
+          <strong>Not subscribed?</strong> {isFreeLearnersTest1(c.code, 1)
+            ? 'Test 1 is free, with a 20-minute timer. Score 80% or higher to unlock R50 off the full course. Other tests have a free 3-minute trial.'
+            : 'Every test has a free 3-minute trial. After that, pay by card or via WhatsApp to keep practising.'}</div>
 
         <div className="space-y-3">
           {tests.map(t => (
@@ -101,6 +115,11 @@ export default async function CoursePage({ params }: Props) {
                   {t.badge && (
                     <span className="text-xs font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">
                       {t.badge}
+                    </span>
+                  )}
+                  {isFreeLearnersTest1(c.code, t.number) && (
+                    <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                      Free Test 1
                     </span>
                   )}
                 </div>
