@@ -9,6 +9,8 @@
 export const FREE_TEST1_SECONDS = 20 * 60
 export const FREE_TEST1_WARN_SECONDS = 2 * 60
 export const TEST1_DISCOUNT_PASS_FRACTION = 0.8
+/** Fewest answered questions that can earn the discount (stops "answer one and stop"). */
+export const TEST1_DISCOUNT_MIN_ANSWERED = 20
 
 export const STANDARD_ACCESS_PRICE = 'R180'
 export const STANDARD_ACCESS_PRICE_CENTS = 18000
@@ -34,8 +36,11 @@ export function scorePercent(score: number, total: number): number {
   return Math.round((score / total) * 100)
 }
 
-/** True when the raw fraction is at least 80% (not the rounded display percent). */
+/**
+ * True when at least 20 questions were answered and the raw fraction of those
+ * is at least 80% (not the rounded display percent).
+ */
 export function qualifiesForTest1Discount(score: number, total: number): boolean {
-  if (total <= 0) return false
+  if (total < TEST1_DISCOUNT_MIN_ANSWERED) return false
   return score / total >= TEST1_DISCOUNT_PASS_FRACTION
 }

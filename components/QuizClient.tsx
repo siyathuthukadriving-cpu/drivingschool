@@ -275,6 +275,7 @@ function StandardResultsScreen({
   const passMark = freeTest1 ? 80 : 75
   const pct    = total > 0 ? Math.round((score / total) * 100) : 0
   const passed = total > 0 && score / total >= passMark / 100
+  const tooFewForDiscount = freeTest1 && total < 20
 
   const optLabel = (q: QuizQuestion, key: Option) =>
     ({ A: q.option_a, B: q.option_b, C: q.option_c }[key])
@@ -298,6 +299,11 @@ function StandardResultsScreen({
           {!passed && (
             <div className="mt-3 text-sm text-white/70 bg-white/10 rounded-full px-4 py-1 inline-block">
               {passMark}% required to pass
+            </div>
+          )}
+          {tooFewForDiscount && (
+            <div className="mt-3 text-sm text-white/90 bg-white/10 rounded-full px-4 py-1 inline-block">
+              Answer at least 20 questions to unlock the R50 discount
             </div>
           )}
         </div>
@@ -686,8 +692,8 @@ export default function QuizClient({ questions, courseTitle, courseCode, courseI
         <div className="max-w-2xl mx-auto px-4 pt-5">
           <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
             <span className="font-bold">How this free test is marked:</span> you have 20 minutes. You are marked only on
-            the questions you answer — answer 20 and those 20 are your 100%. Score 80% or more of them to unlock R50 off
-            the full course.
+            the questions you answer — answer 20 and those 20 are your 100%. Answer at least 20 questions and score 80% or
+            more of them to unlock R50 off the full course.
           </div>
         </div>
       )}
