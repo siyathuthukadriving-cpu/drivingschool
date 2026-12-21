@@ -46,7 +46,7 @@ export default function Test1DiscountOffer({
     <div className="rounded-2xl border border-gray-200 bg-white p-6 mb-6">
       <h2 className="text-lg font-extrabold text-gray-900 mb-2">Retry Test 1 to unlock R50 off</h2>
       <p className="text-sm leading-relaxed text-gray-600 mb-4">
-        Score 80% or higher on this free Test 1 to unlock {DISCOUNT_ACCESS_PRICE} instead of {STANDARD_ACCESS_PRICE}.
+        Score 80% or higher on the questions you answer in this free Test 1 to unlock {DISCOUNT_ACCESS_PRICE} instead of {STANDARD_ACCESS_PRICE}.
         You can also enrol now at the standard {STANDARD_ACCESS_PRICE} price.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">

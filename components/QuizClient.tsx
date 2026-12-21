@@ -266,10 +266,15 @@ function StandardResultsScreen({
 }) {
   const [showReview, setShowReview] = useState(false)
 
-  const score  = questions.filter(q => answers[q.id] === q.correct_answer).length
-  const total  = questions.length
-  const pct    = Math.round((score / total) * 100)
-  const passed = pct >= 75
+  // Free Test 1 is marked out of the questions the learner reached and
+  // answered in the 20 minutes; every other test is marked out of all of it.
+  const marked = freeTest1 ? questions.filter(q => answers[q.id]) : questions
+  const score  = marked.filter(q => answers[q.id] === q.correct_answer).length
+  const total  = marked.length
+  const notReached = questions.length - marked.length
+  const passMark = freeTest1 ? 80 : 75
+  const pct    = total > 0 ? Math.round((score / total) * 100) : 0
+  const passed = total > 0 && score / total >= passMark / 100
 
   const optLabel = (q: QuizQuestion, key: Option) =>
     ({ A: q.option_a, B: q.option_b, C: q.option_c }[key])
@@ -284,10 +289,15 @@ function StandardResultsScreen({
           <div className="text-2xl font-bold mb-2">
             {passed ? '🎉 You Passed!' : '😔 Keep Practising'}
           </div>
-          <div className="text-white/80 text-lg">{score} out of {total} correct</div>
+          <div className="text-white/80 text-lg">
+            {score} out of {total} correct{freeTest1 && ' (questions you answered)'}
+          </div>
+          {freeTest1 && notReached > 0 && (
+            <div className="mt-1 text-sm text-white/70">{notReached} question{notReached === 1 ? '' : 's'} not reached — not counted</div>
+          )}
           {!passed && (
             <div className="mt-3 text-sm text-white/70 bg-white/10 rounded-full px-4 py-1 inline-block">
-              75% required to pass
+              {passMark}% required to pass
             </div>
           )}
         </div>
@@ -303,7 +313,7 @@ function StandardResultsScreen({
           </div>
           <div className="bg-white rounded-xl p-4 text-center border border-gray-100 shadow-sm">
             <div className="text-2xl font-bold text-brand-600">{total}</div>
-            <div className="text-xs text-gray-500 mt-1">Total</div>
+            <div className="text-xs text-gray-500 mt-1">{freeTest1 ? 'Answered' : 'Total'}</div>
           </div>
         </div>
 
@@ -670,6 +680,17 @@ export default function QuizClient({ questions, courseTitle, courseCode, courseI
           </div>
         </div>
       </div>
+
+      {/* How the free Test 1 is marked (free and unpaid learners only). */}
+      {freeTest1 && current === 0 && (
+        <div className="max-w-2xl mx-auto px-4 pt-5">
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            <span className="font-bold">How this free test is marked:</span> you have 20 minutes. You are marked only on
+            the questions you answer — answer 20 and those 20 are your 100%. Score 80% or more of them to unlock R50 off
+            the full course.
+          </div>
+        </div>
+      )}
 
       {/* Final-test scoring preference. This is available before answering so
           changing it can never discard an in-progress attempt unexpectedly. */}
